@@ -1,59 +1,56 @@
-# EXO Talent Consultancy: brand guide
+# ExoTalent brand guide (web summary)
 
-A sober, editorial identity in the tradition of established management and development consultancies: one deep primary colour, a single restrained accent, a serif for ideas and a sans for information, and plenty of white space. It is EXO's own identity, not a copy of any firm's.
+The source of truth is the official **ExoTalent Brand Identity Guidelines** in [`brand/ExoTalent-Brand-Guidelines.pdf`](brand/ExoTalent-Brand-Guidelines.pdf). This file summarises what the website uses.
 
-## Personality
+## Logo
 
-Credible, grounded, quietly confident. We sound like advisers who have done the work in Ethiopia, not like a tech start-up.
+- The mark is built from one circle of radius R. The upper half is the dome, a 0.25R gap separates it from a baseline bar that is 2R wide and 0.3R tall. The whole mark is 2R × 1.55R.
+- Web files: `public_html/assets/images/exotalent-mark-black.svg`, `exotalent-mark-white.svg`, and `public_html/favicon.svg`.
+- Lockup: mark height = 0.76× the type size, gap = 0.34× the type size, wordmark tracking -2%, set in Outfit Medium.
+- Clear space: at least the dome height (R) on every side. Minimum size: icon 16px, horizontal logo 96px.
+- The logo is always black or white, never green. Don't stretch, rotate, recolour, add effects, close the gap or retype the wordmark in another font.
 
 ## Colour
 
 | Role | Name | Hex | Use |
 |---|---|---|---|
-| Primary | EXO Navy | `#0F2A47` | Headlines, primary buttons, footer, dark panels |
-| Primary dark | Deep Navy | `#0A1E33` | Hover states, image overlays |
-| Accent | Highland Green | `#1E7B5F` | One accent per view: italic highlight words, links, progress lines, small markers |
-| Accent light | Mist Green | `#E6F1EC` | Accent backgrounds, focus rings |
-| Paper | Paper | `#F7F5F0` | Alternate section backgrounds, cards on white |
-| Line | Stone | `#E3DED3` | Rules, borders, dividers |
-| Text | Ink | `#1B2533` | Body text on light |
-| Text secondary | Slate | `#5B6676` | Supporting copy, captions, labels |
+| Primary | Pure Black | `#000000` | Logo, type, primary surfaces and buttons |
+| Primary | Pure White | `#FFFFFF` | Backgrounds, space, reversed logo and type |
+| Secondary | ExoTalent Green | `#00D084` | Accent fills, highlights and data. Once per layout |
+| Secondary | Deep Green | `#006B45` | Green text and links on white |
+| Support | Soft Gray | `#F5F5F5` | Panels, cards, quiet sections |
+| Support | Dark Gray | `#171717` | Dark surfaces, cards on black |
+| Support | Neutral Gray | `#737373` | Captions and metadata |
 
-Rules: navy carries the brand, green is used sparingly (never for large fills), and pages stay mostly white and paper. No gradients except dark overlays on photos.
+Proportion: roughly black 42%, white 33%, green 10%, grays 15%. Never set white text on green.
 
 ## Typography
 
-- **Headings:** Source Serif 4 (Google Fonts), weights 400 and 600. Use italic in Highland Green for one highlighted phrase per heading.
-- **Body and interface:** Inter (Google Fonts), weights 400, 500 and 600.
-- **Eyebrows/labels:** Inter 600, 12px, uppercase, 0.14em letter spacing, Slate or Green.
+- **Outfit** (500, 400): brand and display, headlines. Display 96/96 -3%, H1 64/68 -3%, H2 40/46 -2%, H3 28/34 -1%.
+- **Inter** (400, 500, 600): body and interface. Body L 20/32, body 16/26, UI 14/20. Semibold marks emphasis, never colour.
+- **JetBrains Mono** (400): labels, numbers, section markers. 12/16, +6% tracking, caps, e.g. `06 — SECTION LABEL`.
+- Headlines are two-tone: a gray setup and a black payoff.
 
-| Style | Font | Size (desktop) | Line height |
-|---|---|---|---|
-| H1 | Serif 400 | 56–72px | 1.05 |
-| H2 | Serif 400 | 36–48px | 1.1 |
-| H3 | Serif 600 | 22–24px | 1.25 |
-| Body | Inter 400 | 16–17px | 1.6 |
-| Small | Inter 400 | 13–14px | 1.5 |
+## Buttons and navigation
 
-## Spacing and layout
+- Pill buttons: solid black for the main action, outline for the second. One primary action per screen.
+- Navigation: Home · Approach · Services · Team · Contact, with "Book a consultation" as the standing call to action.
 
-- 8px base unit. Section padding 120px on desktop, 72px on mobile.
-- Content width 1200px; text blocks no wider than 640px.
-- Corners are nearly square: 2px on buttons and inputs, 4px on cards and images.
-- Thin 1px Stone rules separate content instead of shadows.
+## Patterns
 
-## Buttons and links
+Built from parts of the mark (dome, gap, baseline), never the mark itself, and always tonal (low contrast):
+1. **Sunrise:** large domes on staggered rows, two tones of black. Used in the footer.
+2. **Horizon flow:** a circle split at its horizon, inverted cell by cell, white and pale gray.
+3. **Horizon lines:** sparse domes over hairline baselines. Used as a slow-moving background in About and Services.
 
-- **Primary:** Navy fill, white Inter 500 text, 2px radius, 14px × 24px padding, arrow icon. Hover: Deep Navy.
-- **Secondary:** transparent with a 1px Navy border, Navy text. Hover: Paper fill.
-- **Text link:** Highland Green, underline on hover, trailing arrow (→) for "Learn more".
+## Photography
 
-## Imagery
+Real learners, trainers and merchants using digital tools in their own communities. Natural light. On the site, photos are shown in black and white and warm to colour on hover.
 
-Real people and work in Ethiopia, natural light, calm composition. Cool, slightly desaturated grading. Avoid clip-art, neon or busy stock imagery. Team portraits share one treatment and crop (3:4).
+## Motion (website)
 
-## Tone of voice
-
-- Plain, specific, evidence-led: say what we did and for whom.
-- Short sentences, active voice, no hype words ("revolutionary", "disruptive").
-- British spelling (programme, organisation, specialise), matching existing copy.
+- **Logo intro** (once per visit): the baseline draws, the dome rises over it like a sunrise, the wordmark lands, and a white disc opens the page from the dome.
+- **3D hero:** the mark in glossy black (dome above a baseline disc) floating over a field of small domes that ripple outward like a sunrise. Green appears only on the wave crests and as a rim light. The mark follows the cursor and sets below the horizon as you scroll.
+- **Section transitions:** a black dome rises from the bottom carrying the mark, then sets, when jumping to a far section.
+- **Ambient:** smooth scrolling, word-by-word headline reveals, a looping expertise band, drifting horizon lines and a green scroll-progress hairline.
+- All motion is turned off for visitors who ask for reduced motion.

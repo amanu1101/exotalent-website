@@ -6,8 +6,11 @@ Source for [www.exotalentafrica.com](https://www.exotalentafrica.com), hosted on
 
 ```
 public_html/        Everything in here is copied to the live site
-  index.html        The whole site: one self-contained page (HTML, CSS and JS inline)
-  assets/images/    Local images (photos currently load from the old B12 CDN)
+  index.html        The whole site: one page with its CSS and JS inline
+  favicon.svg
+  assets/images/    Logo mark SVGs (photos still load from the old B12 CDN)
+  assets/js/        Vendored libraries: three.js subset (3D hero) and Lenis (smooth scroll)
+brand/              Official brand guideline PDF (not deployed)
 .cpanel.yml         Deploy instructions for cPanel Git Version Control
 ```
 
