@@ -6,14 +6,16 @@ Source for [www.exotalentafrica.com](https://www.exotalentafrica.com), hosted on
 
 ```
 public_html/        Everything in here is copied to the live site
-  index.html
-  assets/css/
-  assets/js/
-  assets/images/
+  index.html        The whole site: one self-contained page (HTML, CSS and JS inline)
+  assets/images/    Local images (photos currently load from the old B12 CDN)
 .cpanel.yml         Deploy instructions for cPanel Git Version Control
 ```
 
-## Deploying (manual)
+## Preview
+
+Every push to `main` deploys to https://exotalent.vercel.app via Vercel (root directory: `public_html`).
+
+## Deploying to cPanel (manual, later)
 
 1. Push changes to `main` on GitHub.
 2. In cPanel, open **Git Version Control**, choose this repository, then **Manage → Pull or Deploy**.
