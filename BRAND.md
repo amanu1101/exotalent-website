@@ -8,21 +8,26 @@ The source of truth is the official **ExoTalent Brand Identity Guidelines** in [
 - Web files: `public_html/assets/images/exotalent-mark-black.svg`, `exotalent-mark-white.svg`, and `public_html/favicon.svg`.
 - Lockup: mark height = 0.76× the type size, gap = 0.34× the type size, wordmark tracking -2%, set in Outfit Medium.
 - Clear space: at least the dome height (R) on every side. Minimum size: icon 16px, horizontal logo 96px.
-- The logo is always black or white, never green. Don't stretch, rotate, recolour, add effects, close the gap or retype the wordmark in another font.
+- The logo is always Midnight/black or white, never in Cobalt or Saffron. Don't stretch, rotate, recolour, add effects, close the gap or retype the wordmark in another font.
 
-## Colour
+## Colour (standing website palette)
+
+Amanuel chose to replace the guideline's black, white and green with a livelier palette (15 Dec 2026). Use this palette until he says otherwise. Everything else (logo, fonts, buttons, patterns) still follows the guideline.
 
 | Role | Name | Hex | Use |
 |---|---|---|---|
-| Primary | Pure Black | `#000000` | Logo, type, primary surfaces and buttons |
-| Primary | Pure White | `#FFFFFF` | Backgrounds, space, reversed logo and type |
-| Secondary | ExoTalent Green | `#00D084` | Accent fills, highlights and data. Once per layout |
-| Secondary | Deep Green | `#006B45` | Green text and links on white |
-| Support | Soft Gray | `#F5F5F5` | Panels, cards, quiet sections |
-| Support | Dark Gray | `#171717` | Dark surfaces, cards on black |
-| Support | Neutral Gray | `#737373` | Captions and metadata |
+| Primary dark | Midnight | `#0E1B2C` | Text, hero, footer, dark panels |
+| Primary dark 2 | Deep Navy | `#16263D` | Cards on Midnight, hover on dark |
+| Primary action | Cobalt | `#2D5BFF` | Primary pill buttons, links, active states (hover `#1F45D6`) |
+| Accent | Saffron | `#FFB547` | The thread, progress line, highlights, the expertise band. Use sparingly |
+| Accent tint | Saffron Soft | `#FFF1DA` | Rare highlight backgrounds |
+| Background | White | `#FFFFFF` | Page background |
+| Soft panel | Cloud | `#F4F6FB` | Alternate sections, inputs |
+| Line | Mist Line | `#E3E8F0` | Borders and rules |
+| Text secondary | Slate | `#5E6B7D` | Captions, labels |
+| Two-tone setup | Steel | `#7D8BA1` (on light), `#8C9BB5` (on dark) | The gray first half of two-tone headlines |
 
-Proportion: roughly black 42%, white 33%, green 10%, grays 15%. Never set white text on green.
+Rules: Midnight and white carry most of the page, Cobalt marks the one main action per screen, Saffron is the spark (never body text on white). Photos are shown in a cool monochrome that warms on hover.
 
 ## Typography
 
@@ -49,8 +54,9 @@ Real learners, trainers and merchants using digital tools in their own communiti
 
 ## Motion (website)
 
-- **Logo intro** (once per visit): the baseline draws, the dome rises over it like a sunrise, the wordmark lands, and a white disc opens the page from the dome.
-- **3D hero:** the mark in glossy black (dome above a baseline disc) floating over a field of small domes that ripple outward like a sunrise. Green appears only on the wave crests and as a rim light. The mark follows the cursor and sets below the horizon as you scroll.
-- **Section transitions:** a black dome rises from the bottom carrying the mark, then sets, when jumping to a far section.
-- **Ambient:** smooth scrolling, word-by-word headline reveals, a looping expertise band, drifting horizon lines and a green scroll-progress hairline.
+- **Logo intro** (once per visit): the baseline draws, the dome rises over it like a sunrise, the wordmark lands, and a disc opens the page from the dome.
+- **3D hero, "the thread":** hundreds of luminous Cobalt strands gather into one bright thread at the lower left and fan out to the right, with Saffron pulses travelling along a few of them and fine dust drifting along. The strands lean toward the cursor and draw together into one line as you scroll.
+- **The page thread:** one line continues from the hero through every section, drawing itself as you scroll (Cobalt to Saffron), with a glowing Saffron tip. Each section has a node that lights up and pulses when the thread reaches it. In Services the thread becomes the timeline's spine.
+- **Section transitions:** a dark dome rises from the bottom carrying the mark, then sets, when jumping to a far section.
+- **Ambient:** smooth scrolling, word-by-word headline reveals, a looping Saffron expertise band, drifting horizon-line patterns and a scroll-progress hairline.
 - All motion is turned off for visitors who ask for reduced motion.
