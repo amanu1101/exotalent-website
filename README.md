@@ -11,6 +11,8 @@ public_html/        Everything in here is copied to the live site
 .cpanel.yml         Deploy instructions for cPanel Git Version Control
 ```
 
+See [BRAND.md](BRAND.md) for colours, type, spacing, buttons and tone.
+
 ## Preview
 
 Every push to `main` deploys to https://exotalent.vercel.app via Vercel (root directory: `public_html`).
