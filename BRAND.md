@@ -8,26 +8,28 @@ The source of truth is the official **ExoTalent Brand Identity Guidelines** in [
 - Web files: `public_html/assets/images/exotalent-mark-black.svg`, `exotalent-mark-white.svg`, and `public_html/favicon.svg`.
 - Lockup: mark height = 0.76× the type size, gap = 0.34× the type size, wordmark tracking -2%, set in Outfit Medium.
 - Clear space: at least the dome height (R) on every side. Minimum size: icon 16px, horizontal logo 96px.
-- The logo is always Midnight/black or white, never in Cobalt or Saffron. Don't stretch, rotate, recolour, add effects, close the gap or retype the wordmark in another font.
+- The logo is always Ink/black or white, never in Emerald or Mint. Don't stretch, rotate, recolour, add effects, close the gap or retype the wordmark in another font.
 
-## Colour (standing website palette)
+## Colour (standing website palette: green and white)
 
-Amanuel chose to replace the guideline's black, white and green with a livelier palette (15 Dec 2026). Use this palette until he says otherwise. Everything else (logo, fonts, buttons, patterns) still follows the guideline.
+Amanuel asked for a green and white combination (15 Dec 2026), replacing the earlier Midnight/Cobalt/Saffron palette. Use this until he says otherwise. Logo, fonts, buttons and patterns still follow the guideline.
 
-| Role | Name | Hex | Use |
-|---|---|---|---|
-| Primary dark | Midnight | `#0E1B2C` | Text, hero, footer, dark panels |
-| Primary dark 2 | Deep Navy | `#16263D` | Cards on Midnight, hover on dark |
-| Primary action | Cobalt | `#2D5BFF` | Primary pill buttons, links, active states (hover `#1F45D6`) |
-| Accent | Saffron | `#FFB547` | The thread, progress line, highlights, the expertise band. Use sparingly |
-| Accent tint | Saffron Soft | `#FFF1DA` | Rare highlight backgrounds |
-| Background | White | `#FFFFFF` | Page background |
-| Soft panel | Cloud | `#F4F6FB` | Alternate sections, inputs |
-| Line | Mist Line | `#E3E8F0` | Borders and rules |
-| Text secondary | Slate | `#5E6B7D` | Captions, labels |
-| Two-tone setup | Steel | `#7D8BA1` (on light), `#8C9BB5` (on dark) | The gray first half of two-tone headlines |
+It follows the **60-30-10 rule**: about 60% white and Sage, 30% Forest (dark sections, text), 10% Mint (the accent that draws the eye).
 
-Rules: Midnight and white carry most of the page, Cobalt marks the one main action per screen, Saffron is the spark (never body text on white). Photos are shown in a cool monochrome that warms on hover.
+| Role | Name | Hex | Use | Contrast |
+|---|---|---|---|---|
+| Base (60%) | White | `#FFFFFF` | Page background | |
+| Base (60%) | Sage | `#F2F7F4` | Alternate sections, inputs | |
+| Dominant (30%) | Forest | `#0B3D2E` | Hero, footer, dark cards | White on Forest 12.2:1 (AAA) |
+| Text | Ink | `#10241C` | Body and headings on light | 16.3:1 on white (AAA) |
+| Action | Emerald | `#0F7A55` | Primary pill buttons, links, active states (hover `#0B6646`) | White on Emerald 5.3:1 (AA) |
+| Accent (10%) | Mint | `#3DDC97` | The thread, progress line, highlights, expertise band, accents on Forest | Mint on Forest 6.9:1 (AA). Never as text on white |
+| Accent tint | Mint Soft | `#E3F8EE` | Rare highlight backgrounds | |
+| Secondary text | Moss Gray | `#55685F` | Captions, labels | 6.0:1 on white (AA) |
+| Two-tone setup | Fern Gray | `#7E9189` on light, `#9DB8AD` on Forest | The gray first half of two-tone headlines (large text only) | 3.3:1 / 5.8:1 |
+| Lines | Leaf Line | `#DCE7E1` | Borders and rules | |
+
+Rules: one Emerald primary action per screen; Mint is the spark, used sparingly and never for body text; keep long reading on white or Sage. Photos are shown in a soft green-tinted monochrome that warms on hover.
 
 ## Typography
 
@@ -55,8 +57,8 @@ Real learners, trainers and merchants using digital tools in their own communiti
 ## Motion (website)
 
 - **Logo intro** (once per visit): the baseline draws, the dome rises over it like a sunrise, the wordmark lands, and a disc opens the page from the dome.
-- **3D hero, "the thread":** hundreds of luminous Cobalt strands gather into one bright thread at the lower left and fan out to the right, with Saffron pulses travelling along a few of them and fine dust drifting along. The strands lean toward the cursor and draw together into one line as you scroll.
-- **The page thread:** one line continues from the hero through every section, drawing itself as you scroll (Cobalt to Saffron), with a glowing Saffron tip. Each section has a node that lights up and pulses when the thread reaches it. In Services the thread becomes the timeline's spine.
+- **3D hero, "the thread":** hundreds of luminous emerald-to-mint strands gather into one bright thread at the lower left and fan out to the right, with pale mint pulses travelling along a few of them and fine dust drifting along. The strands lean toward the cursor and draw together into one line as you scroll.
+- **The page thread:** one line continues from the hero through every section, drawing itself as you scroll (Emerald to Mint), with a glowing tip. Each section has a node that lights up and pulses when the thread reaches it. In Services the thread becomes the timeline's spine.
 - **Section transitions:** a dark dome rises from the bottom carrying the mark, then sets, when jumping to a far section.
-- **Ambient:** smooth scrolling, word-by-word headline reveals, a looping Saffron expertise band, drifting horizon-line patterns and a scroll-progress hairline.
+- **Ambient:** smooth scrolling, word-by-word headline reveals, a looping Mint expertise band, drifting horizon-line patterns and a scroll-progress hairline.
 - All motion is turned off for visitors who ask for reduced motion.
