@@ -12,7 +12,7 @@ The source of truth is the official **ExoTalent Brand Identity Guidelines** in [
 
 ## Colour (standing website palette: green and white)
 
-Amanuel asked for a green and white combination (15 Dec 2026), replacing the earlier Midnight/Cobalt/Saffron palette. Use this until he says otherwise. Logo, fonts, buttons and patterns still follow the guideline.
+Amanuel asked for a green and white combination (15 Dec 2026), replacing the earlier Midnight/Cobalt/Saffron palette. Use this until Amanuel says otherwise. Logo, fonts, buttons and patterns still follow the guideline.
 
 It follows the **60-30-10 rule**: about 60% white and Sage, 30% Forest (dark sections, text), 10% Mint (the accent that draws the eye).
 
