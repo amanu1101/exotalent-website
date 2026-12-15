@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0B3D2E">
+<meta name="theme-color" content="#000000">
 <title>ExoTalent | Empowering Development and ICT Skills since 2015</title>
 <meta name="description" content="ExoTalent Consultancy, founded in 2015 in Addis Ababa, specialises in development and ICT skills building, with expertise in agriculture, job creation, access to finance and enterprise development.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -24,11 +24,11 @@
 <style>
 /* Brand: ExoTalent Brand Identity Guidelines (see BRAND.md and brand/ExoTalent-Brand-Guidelines.pdf) */
 :root{
-  /* Standing palette (see BRAND.md): Forest, Emerald, Mint on white. 60% white/sage, 30% forest, 10% mint */
-  --ink:#10241C; --forest:#0B3D2E; --forest-2:#124A39; --forest-3:#072A1F;
-  --primary:#0F7A55; --primary-dark:#0B6646; --accent:#3DDC97; --accent-soft:#E3F8EE;
-  --white:#fff; --soft:#F2F7F4; --neutral:#55685F; --line:#DCE7E1; --body:#2A3B34; --mute-dark:#9DB8AD;
-  --black:var(--ink); --dark:var(--forest-2); --green:var(--accent); --green-deep:var(--primary);
+  /* Standing palette (see BRAND.md): white and black lead, ExoTalent green is the accent only */
+  --ink:#0A0A0A; --forest:#0A0A0A; --forest-2:#171717; --forest-3:#000;
+  --primary:#0A0A0A; --primary-dark:#2A2A2A; --accent:#19C37D; --accent-text:#0B7A4B; --accent-soft:#E8F9F0;
+  --white:#fff; --soft:#F5F5F5; --neutral:#6B6B6B; --line:#E8E8E8; --body:#333333; --mute-dark:#9A9A9A;
+  --black:var(--ink); --dark:var(--forest-2); --green:var(--accent); --green-deep:var(--accent-text);
   --display:"Outfit","Helvetica Neue",Arial,sans-serif;
   --sans:"Inter","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
@@ -44,7 +44,7 @@ img{display:block;max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 ::selection{background:var(--accent);color:var(--ink)}
 .container{max-width:var(--max);margin:0 auto;padding:0 var(--pad-x);position:relative}
-.gray{color:#7E9189}
+.gray{color:#8A8A8A}
 .on-dark .gray,.hero .gray{color:var(--mute-dark)}
 section{position:relative}
 .section{padding:140px 0}
@@ -70,6 +70,8 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 .btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:15px 26px;border:1px solid transparent;font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,border-color .25s;will-change:transform}
 .btn-dark{background:var(--primary);color:#fff}
 .btn-dark:hover{background:var(--primary-dark)}
+.hero .btn-dark,.header:not(.scrolled) .btn-dark{background:#fff;color:#000}
+.hero .btn-dark:hover,.header:not(.scrolled) .btn-dark:hover{background:var(--accent)}
 .btn-light{background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
 .btn-light:hover{border-color:#fff;background:rgba(255,255,255,.06)}
 .btn-sm{padding:11px 20px;font-size:14px}
@@ -101,10 +103,11 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 @media (max-width:860px){.nav-desk,.header .btn-sm{display:none}.menu-btn{display:block}}
 
 /* Hero */
-.hero{min-height:100svh;display:flex;flex-direction:column;overflow:hidden;color:#fff;background:radial-gradient(90% 70% at 75% 40%,#145A43 0%,var(--forest) 55%,var(--forest-3) 100%)}
-.hero .lede{color:#CFE3DA}
+.hero{min-height:100svh;display:flex;flex-direction:column;overflow:hidden;color:#fff;background:#000}
+.hero .lede{color:#BDBDBD}
 #hero3d{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero-fallback{display:none}
+.no-webgl .hero-fallback{display:block;position:absolute;right:12vw;top:50%;width:min(30vw,380px);transform:translateY(-50%)}
 .no-webgl .hero-fallback{opacity:1}
 .hero-main{position:relative;z-index:2;width:100%;max-width:var(--max);margin:0 auto;padding:150px var(--pad-x) 64px;flex:1;display:flex;flex-direction:column;justify-content:center;pointer-events:none}
 .hero-main a{pointer-events:auto}
@@ -118,23 +121,23 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 @media (max-width:860px){
   .hero-main{justify-content:flex-end;padding-top:52vh;padding-bottom:40px}
   .hero h1{font-size:clamp(40px,11vw,60px)}
-  .hero-main::before{content:"";position:absolute;inset:40vh 0 0 0;background:linear-gradient(180deg,rgba(11,61,46,0),rgba(11,61,46,.88) 30%);z-index:-1}
+  .hero-main::before{content:"";position:absolute;inset:50vh 0 0 0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.9) 30%);z-index:-1}
   .hero-scroll{display:none}
   .hero-fallback{left:50%;right:auto;top:28%;width:58vw;transform:translate(-50%,-50%)}
 }
 
 /* Marquee band */
-.band{position:relative;z-index:2;background:var(--accent);color:var(--ink);overflow:hidden;padding:20px 0}
+.band{position:relative;z-index:2;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0}
 .track{display:flex;width:max-content;animation:marquee 46s linear infinite}
 .band:hover .track{animation-play-state:paused}
 .set{display:flex;gap:44px;padding-right:44px;align-items:center}
 .set span{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;display:inline-flex;align-items:center;gap:44px}
-.set span::after{content:"";width:14px;height:11px;background:url("assets/images/exotalent-mark-black.svg") center/contain no-repeat;opacity:.55}
+.set span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* Horizon-lines pattern (brand pattern 03), drifting slowly */
 .horizon{position:absolute;inset:0;pointer-events:none;opacity:.7;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='96'%3E%3Cpath d='M0 95.5h280' stroke='%23dce7e1'/%3E%3Cpath d='M30 95a12 12 0 0 1 24 0zM104 95a5 5 0 0 1 10 0zM176 95a9 9 0 0 1 18 0zM244 95a4 4 0 0 1 8 0z' fill='%23e0ebe5'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='96'%3E%3Cpath d='M0 95.5h280' stroke='%23e8e8e8'/%3E%3Cpath d='M30 95a12 12 0 0 1 24 0zM104 95a5 5 0 0 1 10 0zM176 95a9 9 0 0 1 18 0zM244 95a4 4 0 0 1 8 0z' fill='%23ececec'/%3E%3C/svg%3E");
   background-size:280px 96px;animation:drift 90s linear infinite;
   -webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
 @keyframes drift{to{background-position:-560px 0}}
@@ -163,8 +166,8 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 .mv-head{display:flex;flex-direction:column;gap:20px;margin-bottom:56px}
 .mv-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .mv-card{position:relative;border-radius:24px;overflow:hidden;min-height:520px;color:#fff;display:flex;align-items:flex-end;background:var(--dark)}
-.mv-card img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;filter:grayscale(1) contrast(1.05) sepia(.2) hue-rotate(95deg) saturate(1.3);will-change:transform}
-.mv-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,61,46,0) 30%,rgba(7,42,31,.9))}
+.mv-card img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;filter:grayscale(1) contrast(1.05);will-change:transform}
+.mv-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.85))}
 .mv-body{position:relative;z-index:1;padding:36px}
 .mv-body .label{color:var(--accent);margin-bottom:14px}
 .mv-body p{font-family:var(--display);font-size:clamp(22px,2vw,28px);line-height:1.3;letter-spacing:-.01em;max-width:460px}
@@ -176,7 +179,7 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 .step{border:1px solid var(--line);border-radius:20px;padding:28px;min-height:300px;display:flex;flex-direction:column;background:#fff;position:relative;overflow:hidden;transition:border-color .4s}
 .step::before{content:"";position:absolute;left:50%;bottom:-120px;width:240px;height:240px;border-radius:50%;background:var(--soft);transform:translateX(-50%) translateY(40px);transition:transform .8s var(--ease)}
 .step:hover::before{transform:translateX(-50%) translateY(0)}
-.step:hover{border-color:#C5D6CD}
+.step:hover{border-color:#D4D4D4}
 .step>*{position:relative}
 .step .n{font-family:var(--mono);font-size:12px;color:var(--neutral);margin-bottom:auto}
 .step h3{font-size:28px;letter-spacing:-.01em;line-height:1.2;margin:56px 0 12px}
@@ -189,20 +192,20 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 .wd{position:relative}
 .wd-line{position:absolute;left:50%;top:0;width:1px;transform:translateX(-50%)}
 @media (min-width:861px){.wd-line{display:none}}
-.wd-line.base{bottom:0;background:#CFDDD5}
+.wd-line.base{bottom:0;background:#DCDCDC}
 .wd-line.fill{height:0;width:2px;background:var(--green)}
 .wd-row{display:grid;grid-template-columns:1fr 72px 1fr;align-items:center;gap:24px;padding:40px 28px;border-radius:24px;position:relative;transition:background .5s var(--ease)}
 .wd-row.on{background:#fff}
 .wd-l{display:flex;justify-content:flex-end}.wd-r{display:flex;justify-content:flex-start}.wd-c{display:flex;justify-content:center}
-.wd-dot{width:18px;height:18px;border-radius:50%;background:var(--soft);border:1px solid #C5D6CD;display:grid;place-items:center;transition:border-color .4s}
-.wd-dot i{width:6px;height:6px;border-radius:50%;background:#C5D6CD;transition:background .4s,transform .4s}
+.wd-dot{width:18px;height:18px;border-radius:50%;background:var(--soft);border:1px solid #D4D4D4;display:grid;place-items:center;transition:border-color .4s}
+.wd-dot i{width:6px;height:6px;border-radius:50%;background:#D4D4D4;transition:background .4s,transform .4s}
 .wd-row.done .wd-dot{border-color:var(--black)}
 .wd-row.done .wd-dot i{background:var(--black)}
 .wd-row.on .wd-dot i{background:var(--accent);transform:scale(1.4)}
 .wd-iconset{display:flex;align-items:center;gap:14px}
 .wd-tile{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);transition:background .5s var(--ease),color .5s,transform .6s var(--ease)}
-.wd-row.on .wd-tile{background:var(--primary);color:#fff;border-color:var(--primary);transform:rotate(-6deg)}
-.wd-num{width:46px;height:46px;border-radius:50%;background:transparent;border:1px solid #CBD9D1;font-family:var(--mono);font-size:13px;cursor:pointer}
+.wd-row.on .wd-tile{background:var(--ink);color:var(--accent);border-color:var(--ink);transform:rotate(-6deg)}
+.wd-num{width:46px;height:46px;border-radius:50%;background:transparent;border:1px solid #D4D4D4;font-family:var(--mono);font-size:13px;cursor:pointer}
 .wd-text{max-width:430px}
 .wd-text.right{text-align:right}
 .wd-text h3{font-size:24px;letter-spacing:-.01em;line-height:1.25;margin-bottom:10px}
@@ -224,7 +227,7 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 .tm-photo{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:var(--dark)}
 .tm-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .9s var(--ease),filter .9s}
 .tm-card:hover .tm-photo img{transform:scale(1.05);filter:grayscale(.2)}
-.tm-role{position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(11,61,46,.82);backdrop-filter:blur(6px);border-radius:999px;padding:7px 12px}
+.tm-role{position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);border-radius:999px;padding:7px 12px}
 .tm-name{font-family:var(--display);font-size:22px;font-weight:500;letter-spacing:-.01em;padding:4px 4px 0}
 .tm-bio{font-size:14px;color:var(--body);padding:0 4px}
 .tm-links{display:flex;gap:8px;padding:6px 4px 0}
@@ -275,7 +278,7 @@ textarea.ct-in{resize:vertical}
 /* Footer: black with the Sunrise pattern; the mark rises as you arrive */
 .footer{position:relative;background:var(--forest);color:#fff;overflow:hidden;padding:0 var(--pad-x) 28px}
 .footer::before{content:"";position:absolute;inset:0;opacity:1;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M4 60a56 56 0 0 1 112 0z' fill='%230d4232'/%3E%3Cpath d='M24 60a36 36 0 0 1 72 0z' fill='%230a392b'/%3E%3Cpath d='M-56 120a56 56 0 0 1 112 0zM64 120a56 56 0 0 1 112 0z' fill='%230d4232'/%3E%3Cpath d='M-36 120a36 36 0 0 1 72 0zM84 120a36 36 0 0 1 72 0z' fill='%230a392b'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M4 60a56 56 0 0 1 112 0z' fill='%23121212'/%3E%3Cpath d='M24 60a36 36 0 0 1 72 0z' fill='%230d0d0d'/%3E%3Cpath d='M-56 120a56 56 0 0 1 112 0zM64 120a56 56 0 0 1 112 0z' fill='%23121212'/%3E%3Cpath d='M-36 120a36 36 0 0 1 72 0zM84 120a36 36 0 0 1 72 0z' fill='%230d0d0d'/%3E%3C/svg%3E");
   background-size:120px 120px;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 60%);mask-image:linear-gradient(180deg,transparent 0%,#000 60%)}
 .ft-box{position:relative;max-width:var(--max);margin:0 auto;padding:110px 0 0}
 .ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
@@ -286,7 +289,7 @@ textarea.ct-in{resize:vertical}
 .ft-chip{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;color:#fff}
 .ft-ctas{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
 .ft-cta{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:28px;border-radius:24px;background:var(--dark);transition:background .4s}
-.ft-cta:hover{background:#185842}
+.ft-cta:hover{background:#222}
 .ft-cta strong{display:block;font-family:var(--display);font-weight:500;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em}
 .ft-cta small{font-size:13px;color:var(--mute-dark)}
 .ft-arrow{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none;background:#fff;color:#000;transition:transform .5s var(--ease)}
@@ -304,13 +307,13 @@ main{position:relative}
 main section>.container{z-index:2}
 #thread{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
 #thread path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.t-base{stroke:rgba(15,122,85,.16);stroke-width:1.25;stroke-dasharray:2 6}
+.t-base{stroke:rgba(0,0,0,.14);stroke-width:1.25;stroke-dasharray:2 6}
 .t-draw{stroke-width:2.25}
-.t-tip{fill:var(--primary);stroke:#fff;stroke-width:2}
+.t-tip{fill:var(--accent);stroke:#fff;stroke-width:2}
 .t-halo{fill:var(--accent);opacity:.35;filter:url(#tglow)}
-.t-node circle{fill:#fff;stroke:#C5D6CD;stroke-width:1.5;transition:fill .5s,stroke .5s,r .5s}
+.t-node circle{fill:#fff;stroke:#D4D4D4;stroke-width:1.5;transition:fill .5s,stroke .5s,r .5s}
 .t-node .ring{fill:none;stroke:var(--accent);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
-.t-node.lit circle.dot{fill:var(--primary);stroke:var(--accent);stroke-width:3}
+.t-node.lit circle.dot{fill:var(--accent);stroke:var(--ink);stroke-width:2}
 .t-node.lit .ring{animation:ring 1.6s var(--ease) 1}
 @keyframes ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
 .t-node text{font-family:var(--mono);font-size:11px;letter-spacing:.06em;fill:var(--neutral);opacity:0;transition:opacity .6s}
@@ -327,7 +330,7 @@ main section>.container{z-index:2}
 #intro .i-dome{transform:translateY(22px);animation:domeIn .9s var(--ease) .45s forwards}
 #intro .word{display:flex;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
 #intro .word span{display:inline-block;transform:translateY(110%);animation:letterIn .8s var(--ease) forwards;animation-delay:calc(.7s + var(--i)*40ms)}
-#intro .burst{position:absolute;width:40px;height:40px;border-radius:50%;background:#0F4A38;transform:scale(0);pointer-events:none}
+#intro .burst{position:absolute;width:40px;height:40px;border-radius:50%;background:#000;transform:scale(0);pointer-events:none}
 #intro.out .lk{opacity:0;transform:translateY(-24px)}
 #intro.out .burst{transition:transform 1s cubic-bezier(.7,0,.2,1)}
 @keyframes barIn{to{transform:scaleX(1)}}
@@ -378,14 +381,14 @@ main section>.container{z-index:2}
 
 <main id="main">
 <svg id="thread" aria-hidden="true"><defs>
-  <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#0F7A55"/><stop offset=".55" stop-color="#1FAE78"/><stop offset="1" stop-color="#3DDC97"/></linearGradient>
+  <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="#0A0A0A"/><stop offset=".6" stop-color="#0A0A0A"/><stop offset="1" stop-color="#19C37D"/></linearGradient>
   <filter id="tglow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
   <path class="t-base"/><path class="t-draw" stroke="url(#tg)"/><g class="t-nodes"></g>
   <circle class="t-halo" r="10"/><circle class="t-tip" r="4.5"/>
 </svg>
 <section class="hero" id="top">
   <canvas id="hero3d" aria-hidden="true"></canvas>
-  <img class="hero-fallback" src="assets/images/exotalent-mark-black.svg" alt="" aria-hidden="true">
+  <img class="hero-fallback" src="assets/images/exotalent-mark-white.svg" alt="" aria-hidden="true">
   <div class="hero-main">
     <p class="label"><b>EXO Talent Consultancy</b> — Addis Ababa</p>
     <h1 data-split><span class="gray">Empowering development</span> and ICT skills since 2015.</h1>
@@ -822,8 +825,9 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 </script>
 
-<!-- 3D hero: "the thread". Hundreds of luminous strands gather into one thread and fan out into opportunity.
-     The strands bend toward the cursor and draw together into a single line as you scroll, handing off to the page thread. -->
+<!-- Hero: the ExoTalent mark as a living sunrise. The dome is drawn in a shader at the logo's exact proportions
+     (dome R, gap 0.25R, baseline 0.3R) and filled with slow-moving light and rising horizon rings. A hairline horizon
+     runs edge to edge. The light follows the cursor, and on scroll the dome sets into the gap and hands off to the page thread. -->
 <script type="module">
 import * as T from './assets/js/three-exo.min.js';
 
@@ -833,157 +837,127 @@ const RM = document.documentElement.classList.contains('rm');
 const mobile = matchMedia('(max-width: 860px)').matches;
 
 let renderer;
-try { renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
+try { renderer = new T.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }); }
 catch (e) { document.documentElement.classList.add('no-webgl'); }
 
 if (renderer) {
-  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2));
-  renderer.outputColorSpace = T.SRGBColorSpace;
+  const dpr = Math.min(devicePixelRatio, mobile ? 1.5 : 2);
+  renderer.setPixelRatio(dpr);
   const scene = new T.Scene();
-  const camera = new T.PerspectiveCamera(35, 1, 0.1, 100);
-  camera.position.set(0, 0, 14);
-
-  const uniforms = {
-    uTime: { value: 0 }, uMouse: { value: new T.Vector2(0, 0) }, uScroll: { value: 0 }, uAppear: { value: RM ? 1 : 0 },
-    uCobalt: { value: new T.Color('#1FAE78') }, uSaffron: { value: new T.Color('#E6FFF3') }, uMist: { value: new T.Color('#3DDC97') },
-    uLen: { value: 26 }, uShift: { value: 0 }
+  const camera = new T.PerspectiveCamera();
+  const U = {
+    uRes: { value: new T.Vector2(1, 1) }, uC: { value: new T.Vector2(0, 0) }, uR: { value: 100 },
+    uTime: { value: 0 }, uMouse: { value: new T.Vector2(0.5, 0.5) }, uSet: { value: 0 }, uRise: { value: RM ? 1 : 0 },
+    uGreen: { value: new T.Color('#19C37D') }
   };
-
-  // Shared noise + strand path, used by the strands and the dust
-  const pathGLSL = /* glsl */`
-    uniform float uTime, uScroll, uAppear, uLen, uShift; uniform vec2 uMouse;
-    float h(float n){return fract(sin(n)*43758.5453);}
-    // u: 0..1 along the strand, k: -1..1 the strand's place in the bundle, seed: per-strand random
-    vec3 strand(float u, float k, float seed){
-      float x = (u - 0.5) * uLen + uShift;
-      // the bundle is one thread on the left and fans out to the right
-      float fan = smoothstep(0.05, 0.95, u);
-      fan = fan * fan * (1.0 - uScroll * 0.92);
-      float t = uTime * 0.22;
-      float w1 = sin(u * 5.0 - t * 2.0 + seed * 6.2831) * 0.9;
-      float w2 = sin(u * 11.0 + t * 1.3 + k * 2.0) * 0.35;
-      float y = k * 3.6 * fan + (w1 + w2) * fan * 0.8;
-      y += sin(u * 3.1416 * 1.2 - t) * 1.1 * (1.0 - uScroll);          // the whole thread breathes
-      y -= pow(1.0 - u, 1.5) * 3.6;                                    // rises from the lower left corner
-      float z = cos(u * 4.0 - t * 1.7 + seed * 4.0) * 1.6 * fan + k * 1.2 * fan;
-      // the cursor gently pulls the strands
-      vec2 m = uMouse * vec2(uLen * 0.42, 3.8);
-      float d = exp(-pow((x - m.x) / 3.2, 2.0));
-      y += (m.y - y) * d * 0.35 * fan;
-      // appear: strands unfurl from the left
-      float grow = smoothstep(0.0, 1.0, uAppear * 1.6 - u * 0.6);
-      y *= mix(0.0, 1.0, grow); z *= grow;
-      // scroll: the bundle settles into one line and sinks toward the page
-      y -= uScroll * 3.0;
-      return vec3(x, y, z);
-    }`;
-
-  // Strands: thin ribbons, each a long plane bent along the path in the vertex shader
-  const N = mobile ? 90 : 220, SEG = mobile ? 120 : 220;
-  const strandMat = new T.ShaderMaterial({
-    uniforms, transparent: true, depthWrite: false, blending: T.AdditiveBlending, premultipliedAlpha: true, side: T.DoubleSide,
-    vertexShader: pathGLSL + /* glsl */`
-      attribute float aK; attribute float aSeed;
-      varying float vU; varying float vK; varying float vA;
-      void main(){
-        float u = uv.x;
-        vec3 p = strand(u, aK, aSeed);
-        vec3 p2 = strand(min(u + 0.002, 1.0), aK, aSeed);
-        vec2 dir = normalize((p2 - p).xy + 1e-5);
-        vec2 nrm = vec2(-dir.y, dir.x);
-        float width = mix(0.012, 0.028, aSeed) * (1.0 + (1.0 - u) * 1.5);
-        p.xy += nrm * position.y * width;
-        vU = u; vK = aK; vA = aSeed;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-      }`,
+  const mat = new T.ShaderMaterial({
+    uniforms: U, depthTest: false, depthWrite: false,
+    vertexShader: `void main(){ gl_Position = vec4(position.xy * 2.0, 0.0, 1.0); }`,
     fragmentShader: /* glsl */`
-      uniform vec3 uCobalt, uSaffron, uMist; uniform float uTime, uScroll;
-      varying float vU; varying float vK; varying float vA;
+      precision highp float;
+      uniform vec2 uRes, uC, uMouse; uniform float uR, uTime, uSet, uRise; uniform vec3 uGreen;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
+        return mix(mix(hash(i), hash(i+vec2(1,0)), u.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y); }
+      float fbm(vec2 p){ float v = 0.0, a = 0.5; for(int i = 0; i < 5; i++){ v += a * noise(p); p = p * 2.03 + 7.1; a *= 0.5; } return v; }
       void main(){
-        float edge = smoothstep(0.0, 0.08, vU) * smoothstep(1.0, 0.7, vU);
-        // a pulse of saffron light travels along a few strands
-        float pulse = smoothstep(0.06, 0.0, abs(fract(vU * 0.8 - uTime * 0.12 + vA * 3.0) - 0.5)) * step(0.82, vA);
-        vec3 c = mix(uCobalt, uMist, smoothstep(0.3, 1.0, vU) * 0.55 + vA * 0.15);
-        c = mix(c, uSaffron, pulse);
-        float a = edge * (0.10 + 0.22 * vA) + pulse * 0.6;
-        gl_FragColor = vec4(c * a, a);
+        vec2 px = gl_FragCoord.xy;                       // pixels, origin bottom-left
+        float R = uR;
+        float horizon = uC.y;                            // the dome's flat edge
+        float gapTop = horizon, barTop = horizon - 0.25 * R, barBot = barTop - 0.3 * R;
+        vec2 d = px - uC;
+        float r = length(d);
+        float aa = 1.5;
+        vec3 col = vec3(0.0);
+
+        // faint dot grid on black
+        vec2 g = mod(px, 28.0) - 14.0;
+        col += vec3(0.11) * smoothstep(1.6, 0.6, length(g)) * 0.6;
+
+        // the dome rises (intro) and sets (scroll) behind the horizon
+        float lift = (1.0 - uRise) * 1.05 * R + uSet * 1.05 * R;
+        vec2 dc = px - (uC - vec2(0.0, lift));
+        float rd = length(dc);
+        float inDome = smoothstep(R + aa, R - aa, rd) * smoothstep(gapTop - aa, gapTop + aa, px.y);
+
+        // light inside the dome: slow flowing fbm, horizon rings rising from the centre, a hot core that follows the cursor
+        vec2 q = dc / R;
+        float t = uTime * 0.08;
+        float flow = fbm(q * 2.2 + vec2(t, -t * 1.6)) * 0.6 + fbm(q * 4.0 - vec2(t * 1.3, t)) * 0.4;
+        float rings = 0.5 + 0.5 * sin(rd / R * 26.0 - uTime * 1.1);
+        rings = smoothstep(0.82, 1.0, rings) * (1.0 - smoothstep(0.2, 1.0, rd / R)) ;
+        vec2 m = (uMouse * uRes - (uC - vec2(0.0, lift))) / R;
+        float core = exp(-pow(length(q - vec2(m.x * 0.5, max(0.05, m.y * 0.5 + 0.1))), 2.0) * 3.2);
+        float base = exp(-q.y * 2.4) * 0.9;              // brightest at the horizon, like a sunrise
+        float lum = clamp(base * 0.55 + flow * 0.5 + core * 0.55, 0.0, 1.4);
+        vec3 domeCol = mix(vec3(0.03), uGreen * 0.55, smoothstep(0.15, 0.7, lum));
+        domeCol = mix(domeCol, uGreen, smoothstep(0.6, 1.0, lum));
+        domeCol = mix(domeCol, vec3(1.0), smoothstep(1.0, 1.35, lum) * 0.85);
+        domeCol += uGreen * rings * 0.22;
+        // a crisp white rim makes it read as the logo
+        float rim = smoothstep(2.5, 0.0, abs(rd - R)) * step(gapTop, px.y);
+        col = mix(col, domeCol, inDome);
+        col += vec3(0.9) * rim * 0.35;
+
+        // the baseline bar: solid white, exactly 2R wide and 0.3R tall
+        float inBar = smoothstep(uC.x - R - aa, uC.x - R + aa, px.x) * smoothstep(uC.x + R + aa, uC.x + R - aa, px.x)
+                    * smoothstep(barBot - aa, barBot + aa, px.y) * smoothstep(barTop + aa, barTop - aa, px.y);
+        float barGrow = clamp(uRise * 1.6, 0.0, 1.0);
+        float barMask = step(abs(px.x - uC.x), R * barGrow);
+        col = mix(col, vec3(1.0), inBar * barMask);
+
+        // the horizon hairline continues to the edges of the screen
+        float hair = smoothstep(1.2, 0.0, abs(px.y - (barTop + barBot) * 0.5)) * (1.0 - inBar);
+        float fadeX = smoothstep(uC.x / uRes.x - 0.32, uC.x / uRes.x - 0.1, px.x / uRes.x) * smoothstep(1.0, 0.8, px.x / uRes.x);
+        col += vec3(0.32) * hair * fadeX * barGrow;
+
+        // glow spilling out of the dome onto the black
+        float glow = exp(-max(0.0, rd - R) / (R * 0.35)) * step(gapTop, px.y) * (1.0 - inDome);
+        col += uGreen * glow * 0.12 * (1.0 - uSet);
+
+        // fine grain
+        col += (hash(px + fract(uTime) * 91.0) - 0.5) * 0.035;
+        gl_FragColor = vec4(col, 1.0);
       }`
   });
-  const base = new T.PlaneGeometry(1, 1, SEG, 1);
-  for (let i = 0; i < N; i++) {
-    const g = base.clone();
-    const k = (i / (N - 1)) * 2 - 1, seed = Math.random();
-    const cnt = g.attributes.position.count;
-    g.setAttribute('aK', new T.BufferAttribute(new Float32Array(cnt).fill(k + (Math.random() - 0.5) * 0.04), 1));
-    g.setAttribute('aSeed', new T.BufferAttribute(new Float32Array(cnt).fill(seed), 1));
-    const m = new T.Mesh(g, strandMat); m.frustumCulled = false; scene.add(m);
-  }
-
-  // Dust: small points drifting along the strands
-  const P = mobile ? 260 : 700;
-  const pg = new T.BufferGeometry();
-  const pu = new Float32Array(P * 3);
-  for (let i = 0; i < P; i++) { pu[i * 3] = Math.random(); pu[i * 3 + 1] = Math.random() * 2 - 1; pu[i * 3 + 2] = Math.random(); }
-  pg.setAttribute('position', new T.BufferAttribute(pu, 3));
-  const dust = new T.Points(pg, new T.ShaderMaterial({
-    uniforms, transparent: true, depthWrite: false, blending: T.AdditiveBlending, premultipliedAlpha: true,
-    vertexShader: pathGLSL + /* glsl */`
-      uniform float uPix; varying float vF; varying float vS;
-      void main(){
-        float u = fract(position.x + uTime * 0.012 * (0.4 + position.z));
-        vec3 p = strand(u, position.y, position.z);
-        p += vec3(0.0, sin(uTime * 0.5 + position.z * 20.0) * 0.25, cos(uTime * 0.4 + position.z * 9.0) * 0.4);
-        vF = smoothstep(0.0, 0.1, u) * smoothstep(1.0, 0.75, u); vS = position.z;
-        vec4 mv = modelViewMatrix * vec4(p, 1.0);
-        gl_PointSize = (1.5 + position.z * 3.0) * uPix * (10.0 / -mv.z);
-        gl_Position = projectionMatrix * mv;
-      }`,
-    fragmentShader: /* glsl */`
-      uniform vec3 uSaffron, uMist; varying float vF; varying float vS;
-      void main(){
-        float d = length(gl_PointCoord - 0.5);
-        float a = smoothstep(0.5, 0.0, d) * vF * 0.8;
-        vec3 c = mix(uMist, uSaffron, step(0.86, vS));
-        gl_FragColor = vec4(c * a, a);
-      }`
-  }));
-  dust.material.uniforms.uPix = { value: renderer.getPixelRatio() };
-  dust.frustumCulled = false;
-  scene.add(dust);
+  const quad = new T.Mesh(new T.PlaneGeometry(1, 1), mat);
+  quad.frustumCulled = false;
+  scene.add(quad);
 
   let W = 1, H = 1;
   function resize() {
     W = hero.clientWidth; H = hero.clientHeight;
     renderer.setSize(W, H, false);
-    camera.aspect = W / H;
+    U.uRes.value.set(W * dpr, H * dpr);
     const narrow = W < 860;
-    camera.fov = narrow ? 52 : 35;
-    camera.position.set(narrow ? 0 : -1.5, narrow ? -1.6 : 0.2, 14);
-    camera.updateProjectionMatrix();
-    uniforms.uLen.value = narrow ? 18 : Math.max(22, 13 * camera.aspect);
-    uniforms.uShift.value = narrow ? 0 : 2.2;
+    // desktop: the mark stands to the right of the headline. mobile: it crowns the top of the screen.
+    const R = narrow ? Math.min(W * 0.36, H * 0.2) : Math.min(W * 0.22, H * 0.36);
+    const cx = narrow ? W * 0.5 : W * 0.7;
+    const cy = narrow ? H * 0.70 : H * 0.42;        // distance from the bottom, in CSS px
+    U.uR.value = R * dpr; U.uC.value.set(cx * dpr, cy * dpr);
   }
   resize();
   new ResizeObserver(resize).observe(hero);
 
-  const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
-  addEventListener('pointermove', e => { ptr.tx = e.clientX / innerWidth * 2 - 1; ptr.ty = -(e.clientY / innerHeight * 2 - 1); }, { passive: true });
+  const ptr = { x: 0.7, y: 0.6, tx: 0.7, ty: 0.6 };
+  addEventListener('pointermove', e => { const b = hero.getBoundingClientRect(); ptr.tx = (e.clientX - b.left) / b.width; ptr.ty = 1 - (e.clientY - b.top) / b.height; }, { passive: true });
 
   let started = !!window.__exoReady;
   addEventListener('exo:ready', () => { started = true; });
-
   let visible = true, last = performance.now();
   new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
+  const ease = x => 1 - Math.pow(1 - x, 3);
+  let rise = RM ? 1 : 0;
 
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!RM) uniforms.uTime.value += dt;
-    if (started && uniforms.uAppear.value < 1) uniforms.uAppear.value = Math.min(1, uniforms.uAppear.value + dt / 2.4);
-    ptr.x += (ptr.tx - ptr.x) * 0.04; ptr.y += (ptr.ty - ptr.y) * 0.04;
-    uniforms.uMouse.value.set(ptr.x, ptr.y);
-    const sp = Math.min(1, Math.max(0, scrollY / (H * 0.85)));
-    uniforms.uScroll.value += (sp - uniforms.uScroll.value) * 0.12;
-    camera.rotation.y = ptr.x * 0.04; camera.rotation.x = ptr.y * 0.03;
+    if (!RM) U.uTime.value += dt;
+    if (started && rise < 1) rise = Math.min(1, rise + dt / 1.8);
+    U.uRise.value = RM ? 1 : ease(rise);
+    ptr.x += (ptr.tx - ptr.x) * 0.06; ptr.y += (ptr.ty - ptr.y) * 0.06;
+    U.uMouse.value.set(ptr.x, ptr.y);
+    const sp = Math.min(1, Math.max(0, scrollY / (H * 0.8)));
+    U.uSet.value += (sp - U.uSet.value) * 0.15;
     renderer.render(scene, camera);
   }
   function loop(now) { if (visible && !document.hidden) frame(now); else last = now; requestAnimationFrame(loop); }
@@ -991,6 +965,7 @@ if (renderer) {
   else requestAnimationFrame(loop);
 }
 </script>
+
 
 </body>
 </html>

@@ -8,28 +8,27 @@ The source of truth is the official **ExoTalent Brand Identity Guidelines** in [
 - Web files: `public_html/assets/images/exotalent-mark-black.svg`, `exotalent-mark-white.svg`, and `public_html/favicon.svg`.
 - Lockup: mark height = 0.76× the type size, gap = 0.34× the type size, wordmark tracking -2%, set in Outfit Medium.
 - Clear space: at least the dome height (R) on every side. Minimum size: icon 16px, horizontal logo 96px.
-- The logo is always Ink/black or white, never in Emerald or Mint. Don't stretch, rotate, recolour, add effects, close the gap or retype the wordmark in another font.
+- The logo is always black or white. Green may live inside the hero's animated dome only as light, never as a flat recolour of the logo. Don't stretch, rotate, recolour, add effects, close the gap or retype the wordmark in another font.
 
-## Colour (standing website palette: green and white)
+## Colour (standing website palette: white, black, green accent)
 
-Amanuel asked for a green and white combination (15 Dec 2026), replacing the earlier Midnight/Cobalt/Saffron palette. Use this until Amanuel says otherwise. Logo, fonts, buttons and patterns still follow the guideline.
+Amanuel's direction (15 Dec 2026): white and black lead, and green is only the accent. This replaces the all-green and the Midnight/Cobalt/Saffron trials. Use it until Amanuel says otherwise. It stays close to the guideline's own black/white/green spirit.
 
-It follows the **60-30-10 rule**: about 60% white and Sage, 30% Forest (dark sections, text), 10% Mint (the accent that draws the eye).
+Split (60-30-10): about 60% white and Soft Gray, 30% black (hero, footer, text, buttons), 10% green.
 
 | Role | Name | Hex | Use | Contrast |
 |---|---|---|---|---|
-| Base (60%) | White | `#FFFFFF` | Page background | |
-| Base (60%) | Sage | `#F2F7F4` | Alternate sections, inputs | |
-| Dominant (30%) | Forest | `#0B3D2E` | Hero, footer, dark cards | White on Forest 12.2:1 (AAA) |
-| Text | Ink | `#10241C` | Body and headings on light | 16.3:1 on white (AAA) |
-| Action | Emerald | `#0F7A55` | Primary pill buttons, links, active states (hover `#0B6646`) | White on Emerald 5.3:1 (AA) |
-| Accent (10%) | Mint | `#3DDC97` | The thread, progress line, highlights, expertise band, accents on Forest | Mint on Forest 6.9:1 (AA). Never as text on white |
-| Accent tint | Mint Soft | `#E3F8EE` | Rare highlight backgrounds | |
-| Secondary text | Moss Gray | `#55685F` | Captions, labels | 6.0:1 on white (AA) |
-| Two-tone setup | Fern Gray | `#7E9189` on light, `#9DB8AD` on Forest | The gray first half of two-tone headlines (large text only) | 3.3:1 / 5.8:1 |
-| Lines | Leaf Line | `#DCE7E1` | Borders and rules | |
+| Base | White | `#FFFFFF` | Page background, buttons on black | |
+| Base | Soft Gray | `#F5F5F5` | Alternate sections, inputs | |
+| Dominant | Black | `#0A0A0A` | Text, hero, footer, primary buttons on white | 19.8:1 on white (AAA) |
+| Dark card | Dark Gray | `#171717` | Cards on black | |
+| Accent | ExoTalent Green | `#19C37D` | The thread's tip and nodes, progress line, the hero sunrise, small dots and hover. Never body text on white | 9.6:1 on black (AAA) |
+| Accent text | Deep Green | `#0B7A4B` | Green links or labels on white | 5.4:1 (AA) |
+| Secondary text | Gray | `#6B6B6B` | Captions and labels | 5.3:1 on white (AA) |
+| Two-tone setup | Mid Gray | `#8A8A8A` on white, `#9A9A9A` on black | First half of two-tone headlines (large text) | |
+| Lines | Line Gray | `#E8E8E8` | Borders and rules | |
 
-Rules: one Emerald primary action per screen; Mint is the spark, used sparingly and never for body text; keep long reading on white or Sage. Photos are shown in a soft green-tinted monochrome that warms on hover.
+Rules: buttons are black on white sections and white on black sections (one primary per screen); green appears in small doses only; photos are black and white.
 
 ## Typography
 
@@ -57,8 +56,8 @@ Real learners, trainers and merchants using digital tools in their own communiti
 ## Motion (website)
 
 - **Logo intro** (once per visit): the baseline draws, the dome rises over it like a sunrise, the wordmark lands, and a disc opens the page from the dome.
-- **3D hero, "the thread":** hundreds of luminous emerald-to-mint strands gather into one bright thread at the lower left and fan out to the right, with pale mint pulses travelling along a few of them and fine dust drifting along. The strands lean toward the cursor and draw together into one line as you scroll.
-- **The page thread:** one line continues from the hero through every section, drawing itself as you scroll (Emerald to Mint), with a glowing tip. Each section has a node that lights up and pulses when the thread reaches it. In Services the thread becomes the timeline's spine.
+- **Hero, "the sunrise":** the ExoTalent mark drawn large on black in a WebGL shader at its exact construction (dome R, gap 0.25R, bar 0.3R). The dome is filled with slow-moving green light and rings rising from the horizon, the bar is solid white, and a hairline horizon runs to the edge of the screen. The dome rises after the intro, its light follows the cursor, and it sets into the gap as you scroll, handing off to the page thread.
+- **The page thread:** one line continues from the hero through every section, drawing itself as you scroll (black, turning green near its end), with a green glowing tip. Each section has a node that lights up and pulses when the thread reaches it. In Services the thread becomes the timeline's spine.
 - **Section transitions:** a dark dome rises from the bottom carrying the mark, then sets, when jumping to a far section.
-- **Ambient:** smooth scrolling, word-by-word headline reveals, a looping Mint expertise band, drifting horizon-line patterns and a scroll-progress hairline.
+- **Ambient:** smooth scrolling, word-by-word headline reveals, a looping expertise band with green dots, drifting horizon-line patterns and a scroll-progress hairline.
 - All motion is turned off for visitors who ask for reduced motion.
