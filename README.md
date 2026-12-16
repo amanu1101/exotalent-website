@@ -9,7 +9,7 @@ public_html/        Everything in here is copied to the live site
   index.html        The whole site: one page with its CSS and JS inline
   favicon.svg
   assets/images/    Logo mark SVGs (photos still load from the old B12 CDN)
-  assets/js/        Vendored libraries: three.js subset (3D hero) and Lenis (smooth scroll)
+  assets/js/        Vendored library: Lenis (smooth scroll)
 brand/              Official brand guideline PDF (not deployed)
 .cpanel.yml         Deploy instructions for cPanel Git Version Control
 ```
