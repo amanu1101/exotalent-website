@@ -18,13 +18,13 @@ Split (60-30-10): about 60% Paper and Sage, 30% Forest (hero, footer, dark panel
 
 | Role | Name | Hex | Use |
 |---|---|---|---|
-| Base | Paper | `#FAFCF7` | Page background, scrolled header |
+| Base | Paper | `#FAFCF7` | Page background, hero (white with green map dots, dark text), header |
 | Base | Sage | `#EDF4EC` | Alternate sections (Services, Contact), inputs, light panels |
 | Tint | Mint | `#DDF3E6` | Expertise band, soft highlights |
 | Cards | White | `#FFFFFF` | Cards on Sage, buttons on dark |
 | Dominant | Forest Ink | `#0E2A1E` | Text, primary buttons, thread line |
 | Dark surface | Forest | `#0B2318` | Footer, stats strip, Vision panel, business hours |
-| Darkest | Night Forest | `#071A11` | Hero background, intro, transitions |
+| Darkest | Night Forest | `#071A11` | Intro and transitions |
 | Raised dark | Forest Light | `#143A2A` | Cards and hovers on dark |
 | Accent | ExoTalent Green | `#19C37D` | Thread tip and nodes, map lights, underlines, dots, hover |
 | Accent text | Deep Green | `#0B7A4B` | Green links or labels on light backgrounds |
@@ -60,7 +60,7 @@ Real learners, trainers and merchants using digital tools in their own communiti
 ## Motion (website)
 
 - **Logo intro** (once per visit): the baseline draws, the dome rises over it like a sunrise, the wordmark lands, and a disc opens the page from the dome.
-- **Hero, "Africa":** a dot map of Africa on Night Forest (Natural Earth data), with Ethiopia slightly brighter and the ExoTalent mark standing at Addis Ababa. After the intro the dots appear outward from Addis, the mark's dome rises over its bar, and green sunrise rings pulse from it. Links then reach out one by one to Nairobi, Lagos, Cairo, Johannesburg, Kigali, Accra, Kinshasa, Dakar, Kampala, Casablanca, Dar es Salaam and Luanda, with white pulses travelling along them. A soft wave of light sweeps across the continent every few seconds, and dots near the cursor light up green. Drawn with Canvas 2D (no WebGL), so it is light on phones.
+- **Hero, "Africa":** a green dot map of Africa on Paper white (Amanuel, 16 Dec), with Ethiopia in deep green (Natural Earth data), with Ethiopia slightly brighter and the ExoTalent mark standing at Addis Ababa. After the intro the dots appear outward from Addis, the mark's dome rises over its bar, and green sunrise rings pulse from it. Links then reach out one by one to Nairobi, Lagos, Cairo, Johannesburg, Kigali, Accra, Kinshasa, Dakar, Kampala, Casablanca, Dar es Salaam and Luanda, with white pulses travelling along them. A soft wave of light sweeps across the continent every few seconds, and dots near the cursor light up green. Drawn with Canvas 2D (no WebGL), so it is light on phones.
 - **The page thread:** one line continues from the hero through every section, drawing itself as you scroll (black, turning green near its end), with a green glowing tip. Each section has a node that lights up and pulses when the thread reaches it. In Services the thread becomes the timeline's spine.
 - **Section transitions:** a dark dome rises from the bottom carrying the mark, then sets, when jumping to a far section.
 - **Ambient:** smooth scrolling, word-by-word headline reveals, a looping expertise band with green dots, drifting horizon-line patterns and a scroll-progress hairline.
