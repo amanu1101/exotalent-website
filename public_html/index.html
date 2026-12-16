@@ -984,18 +984,32 @@ document.addEventListener('DOMContentLoaded', function(){
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
     ctx.globalAlpha=1-sp*.6;
     var r=Math.max(1.1,data.s*S*.26),reveal=RM?1e9:t*520;      // dots appear outward from Addis
-    var wave=((t*0.18)%1.4)*maxD;                               // a light wave sweeps out every ~8s
-    var hx=HOME[0],hy=HOME[1];
+    var hx=HOME[0],hy=HOME[1],M=1000*S;
+    // tech backdrop: a faint measuring grid, corner brackets and tick marks around the map
+    ctx.lineWidth=1;ctx.strokeStyle='rgba(14,42,30,.055)';ctx.beginPath();
+    var gs=M/16,gl=narrow?ox:ox+gs;for(var gx=narrow?0:1;gx<=16;gx++){ctx.moveTo(ox+gx*gs+.5,oy);ctx.lineTo(ox+gx*gs+.5,oy+M)}
+    for(var gy=0;gy<=16;gy++){ctx.moveTo(gl,oy+gy*gs+.5);ctx.lineTo(ox+M,oy+gy*gs+.5)}ctx.stroke();
+    ctx.strokeStyle='rgba(14,42,30,.35)';ctx.beginPath();var bl=18;
+    [[gl,oy,1,1],[ox+M,oy,-1,1],[gl,oy+M,1,-1],[ox+M,oy+M,-1,-1]].forEach(function(c){ctx.moveTo(c[0],c[1]+bl*c[3]);ctx.lineTo(c[0],c[1]);ctx.lineTo(c[0]+bl*c[2],c[1])});ctx.stroke();
+    // a scan line travels slowly down the map
+    var sy=oy+((t*.09)%1)*M;
+    if(!RM){var sg=ctx.createLinearGradient(0,sy-40,0,sy);sg.addColorStop(0,'rgba('+GREEN+',0)');sg.addColorStop(1,'rgba('+GREEN+',.10)');ctx.fillStyle=sg;ctx.fillRect(gl,sy-40,ox+M-gl,40);
+      ctx.fillStyle='rgba('+GREEN+',.55)';ctx.fillRect(gl,sy,ox+M-gl,1);
+      if(!narrow){ctx.font='500 9px "JetBrains Mono", monospace';ctx.textAlign='left';ctx.fillStyle='rgba(14,42,30,.45)';ctx.fillText('LAT '+(37-((sy-oy)/M)*72).toFixed(2)+'°',ox+M+8,sy+3)}}
     for(var i=0;i<N;i++){
       var d=dist[i];if(d>reveal)continue;
       var x=ox+D[i*3]*S,y=oy+D[i*3+1]*S,eth=D[i*3+2];
-      var a=eth?.95:.5,g=0;
-      var w=Math.abs(d-wave);if(w<40)a+=(.35)*(1-w/40);
+      // a smooth wave rolls across the continent: dots swell, brighten and lift as it passes
+      var ph=D[i*3]*.016+D[i*3+1]*.009-t*1.5,sw=Math.sin(ph),wv=(sw+1)/2;
+      if(!RM)y+=sw*2.2;
+      var a=(eth?.85:.42)+wv*.5,g=0;
+      var ds=Math.abs(oy+D[i*3+1]*S-sy);if(!RM&&ds<26){g=Math.max(g,(1-ds/26)*.9)}
       var fresh=reveal-d;if(fresh<60)a+=.5*(1-fresh/60);
       var cdx=x-mx,cdy=y-my,cd=cdx*cdx+cdy*cdy;
-      if(cd<12000){var f=1-cd/12000;a+=.6*f;g=f;x-=cdx*f*.12;y-=cdy*f*.12}
-      ctx.fillStyle=eth||g>.25?'rgba(11,122,75,'+Math.min(1,a)+')':'rgba('+GREEN+','+Math.min(1,a)+')';
-      ctx.fillRect(x-r,y-r,r*2,r*2);
+      if(cd<12000){var f=1-cd/12000;a+=.6*f;g=Math.max(g,f);x-=cdx*f*.12;y-=cdy*f*.12}
+      var rr=r*(.72+.42*wv);
+      ctx.fillStyle=g>.3?'rgba('+GREEN+','+Math.min(1,a)+')':eth?'rgba(4,58,36,'+Math.min(1,a)+')':'rgba(8,96,60,'+Math.min(1,a)+')';
+      ctx.fillRect(x-rr,y-rr,rr*2,rr*2);
     }
     var home=P(hx,hy);
     // links: one city at a time, drawn out from Addis, a pulse travels, the city lights up
@@ -1009,8 +1023,8 @@ document.addEventListener('DOMContentLoaded', function(){
       ctx.beginPath();var steps=40;
       for(var s=0;s<=steps*p;s++){var q=arcPt(home,b,s/steps,lift);s?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])}
       var grad=ctx.createLinearGradient(home[0],home[1],b[0],b[1]);
-      grad.addColorStop(0,'rgba('+GREEN+',.85)');grad.addColorStop(1,'rgba('+GREEN+',.25)');
-      ctx.strokeStyle=grad;ctx.lineWidth=1.3;ctx.stroke();
+      grad.addColorStop(0,'rgba(11,122,75,.95)');grad.addColorStop(1,'rgba(11,122,75,.35)');
+      ctx.strokeStyle=grad;ctx.lineWidth=1.3;ctx.setLineDash([5,4]);ctx.lineDashOffset=RM?0:-t*18;ctx.stroke();ctx.setLineDash([]);
       if(p>=1){
         // travelling pulse
         var tp=((t*.45+k*.37)%1),q2=arcPt(home,b,tp,lift);
@@ -1038,6 +1052,7 @@ document.addEventListener('DOMContentLoaded', function(){
     ctx.translate(0,(1-rise)*22);ctx.beginPath();ctx.moveTo(0,20);ctx.arc(20,20,20,Math.PI,0);ctx.closePath();ctx.fill();
     ctx.restore();
     if(!narrow&&rise>=1){ctx.font='500 11px "JetBrains Mono", monospace';ctx.textAlign='center';ctx.fillStyle='#0E2A1E';ctx.fillRect(home[0]-46,home[1]+12,92,18);ctx.fillStyle='#fff';ctx.fillText('ADDIS ABABA',home[0],home[1]+25);ctx.textAlign='left'}
+    if(!narrow&&rise>=1){ctx.font='500 9px "JetBrains Mono", monospace';ctx.textAlign='center';ctx.fillStyle='rgba(14,42,30,.55)';ctx.fillText('09.03°N  038.74°E',home[0],home[1]+44);ctx.textAlign='left'}
     ctx.globalAlpha=1;
   }
   function loop(now){if(started&&visible&&!document.hidden)draw(now);requestAnimationFrame(loop)}
