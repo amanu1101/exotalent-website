@@ -60,7 +60,7 @@ Real learners, trainers and merchants using digital tools in their own communiti
 ## Motion (website)
 
 - **Logo intro** (once per visit): the baseline draws, the dome rises over it like a sunrise, the wordmark lands, and a disc opens the page from the dome.
-- **Hero, "Sunrise"** (Amanuel picked it 17 Dec): centred two-tone headline and buttons on Paper; after the intro a giant Forest dome rises from the bottom over its bar (the mark itself), filled with slowly flowing green lines and moving lights; white fact chips (2015, 7 service areas, Addis Ababa HQ, 4 sectors) float around it.
+- **Hero, "Bento"** (Amanuel picked it 17 Dec, after trying Sunrise): headline and buttons on the left on Paper; on the right a tile grid: a tall Forest "Our vision" tile with the white mark and a rippling field of green dots, a Mint tile with the 7 service areas, and a white tile that rotates through the areas of expertise.
 - **The page thread:** one line continues from the hero through every section, drawing itself as you scroll (black, turning green near its end), with a green glowing tip. Each section has a node that lights up and pulses when the thread reaches it. In Services the thread becomes the timeline's spine.
 - **Section transitions:** a dark dome rises from the bottom carrying the mark, then sets, when jumping to a far section.
 - **Ambient:** smooth scrolling, word-by-word headline reveals, a looping expertise band with green dots, drifting horizon-line patterns and a scroll-progress hairline.

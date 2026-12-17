@@ -104,31 +104,41 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 .hero .lede{color:var(--body)}
 .hero .btn-light{border-color:rgba(14,42,30,.25);color:var(--ink)}
 .hero .btn-light:hover{border-color:var(--ink);background:rgba(14,42,30,.04)}
-/* Hero: "Sunrise". Centred headline; a giant forest dome (the mark) rises from the bottom over its bar, full of flowing green lines; fact chips float around it */
-.hero-main{position:relative;z-index:3;width:100%;max-width:1100px;margin:0 auto;padding:clamp(110px,14vh,140px) var(--pad-x) 8px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.hero h1{margin:18px 0 20px;font-size:clamp(40px,5.2vw,76px);max-width:15ch}
-.hero .lede{max-width:520px;font-size:18px}
-.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:30px}
-.sunrise{position:relative;flex:1;min-height:180px;margin-top:24px}
-.hero{height:100svh;min-height:680px}
-.sun{position:absolute;left:50%;bottom:0;width:var(--sunw,min(1180px,96vw));aspect-ratio:2/1;transform:translate(-50%,100%);transition:transform 2.2s var(--ease)}
-.hero.up .sun{transform:translate(-50%,46%)}
-.sun canvas{position:absolute;inset:0;width:100%;height:100%}
-.sun-bar{position:absolute;left:50%;bottom:0;width:var(--sunw,min(1180px,96vw));height:0;background:var(--ink);transform:translateX(-50%);transition:height 1s 1.2s var(--ease);z-index:2}
-.hero.up .sun-bar{height:14px}
-.chip{position:absolute;z-index:3;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px 10px 12px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--body);box-shadow:0 10px 30px rgba(14,42,30,.08);opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-.hero.up .chip{opacity:1;transform:none}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
-.chip b{font-family:var(--display);font-weight:500;font-size:16px;color:var(--ink)}
-.chip-1{left:7%;bottom:58%;transition-delay:1.4s}.chip-2{right:7%;bottom:72%;transition-delay:1.6s}.chip-3{right:16%;bottom:22%;transition-delay:1.8s}.chip-4{left:15%;bottom:16%;transition-delay:2s}
-.chip span{animation:chipfl 7s ease-in-out infinite}
-@keyframes chipfl{50%{transform:translateY(-4px)}}
+/* Hero: "Bento". Headline on the left; on the right a grid of tiles: an animated dot-wave vision tile with the mark, a service-count tile and rotating expertise */
+.hero{height:auto;min-height:100svh}
+.hero-main{position:relative;z-index:3;width:100%;max-width:var(--max);margin:0 auto;padding:clamp(110px,14vh,140px) var(--pad-x) 48px;flex:1;display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}
+.hero h1{margin:20px 0 22px;font-size:clamp(40px,5.2vw,80px)}
+.hero .lede{max-width:460px;font-size:18px}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.bento{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1.25fr 1fr;gap:14px;height:min(620px,70vh)}
+.bt{border-radius:26px;padding:26px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.bt-k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--neutral)}
+.bt-1{grid-row:span 2;background:var(--forest);color:#fff}
+.bt-1 canvas{position:absolute;inset:0;width:100%;height:100%}
+.bt-1 .in{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;justify-content:space-between}
+.bt-1 .bt-k{color:rgba(255,255,255,.6)}
+.bt-1 svg{width:64px}
+.bt-1 .bt-dome{transform-origin:20px 20px;animation:hrise 1.6s .8s var(--ease) both}
+@keyframes hrise{from{transform:translateY(14px);opacity:0}}
+.bt-1 h3{font-family:var(--display);font-weight:500;font-size:28px;letter-spacing:-.02em;line-height:1.1;max-width:240px}
+.bt-2{background:var(--accent-soft)}
+.bt-2 b{font-family:var(--display);font-weight:500;font-size:clamp(52px,5vw,72px);letter-spacing:-.04em;line-height:1}
+.bt-2 small{display:block;font-size:13px;color:var(--neutral);margin-top:6px}
+.bt-3{background:#fff;border:1px solid var(--line)}
+.bt-rot{height:32px;overflow:hidden;font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.02em}
+.bt-rot div{animation:btrot 12.5s var(--ease) infinite}
+.bt-rot p{height:32px;line-height:32px}
+@keyframes btrot{0%,16%{transform:translateY(0)}20%,36%{transform:translateY(-32px)}40%,56%{transform:translateY(-64px)}60%,76%{transform:translateY(-96px)}80%,96%{transform:translateY(-128px)}100%{transform:translateY(-160px)}}
+.bt-ar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;align-self:flex-end;transition:background .3s,transform .4s var(--ease)}
+.bt-ar:hover{background:var(--accent);color:var(--ink);transform:rotate(-45deg)}
 .hero-scroll{display:none}
-@media (max-width:860px){
-  .hero-main{padding-top:110px}
-  .chip{display:none}
-  .hero .label{justify-content:center;flex-wrap:wrap;text-align:center}
-  .sunrise{min-height:26vh}
+@media (max-width:900px){
+  .hero-main{grid-template-columns:1fr;padding-top:110px;gap:36px}
+  .bento{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .bt{min-height:150px}
+  .bt.bt-1{grid-column:span 2;grid-row:auto;min-height:340px}
+  .bt-2,.bt-3{grid-column:span 2}
+  .bt-rot p{white-space:nowrap}
 }
 /* Marquee band */
 .band{position:relative;z-index:2;background:var(--accent-soft);color:var(--ink);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0}
@@ -479,20 +489,22 @@ main section>.container{z-index:2}
 </svg>
 <section class="hero" id="top">
   <div class="hero-main">
-    <p class="label"><b>EXO Talent Consultancy</b> — Addis Ababa · Since 2015</p>
-    <h1 data-split><span class="gray">Empowering development</span> and ICT skills across Ethiopia</h1>
-    <p class="lede reveal" style="--d:300ms">Empowering digital futures. Building skills &amp; creating opportunities.</p>
-    <div class="hero-ctas reveal" style="--d:420ms">
-      <a href="#what-we-do" class="btn btn-dark magnetic">View services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a href="#get-in-touch" class="btn btn-light magnetic">Get in touch</a>
+    <div>
+      <p class="label"><b>EXO Talent Consultancy</b> — Addis Ababa</p>
+      <h1 data-split><span class="gray">Empowering development</span> and ICT skills since 2015.</h1>
+      <p class="lede reveal" style="--d:300ms">Empowering digital futures. Building skills &amp; creating opportunities.</p>
+      <div class="hero-ctas reveal" style="--d:420ms">
+        <a href="#what-we-do" class="btn btn-dark magnetic">View services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#get-in-touch" class="btn btn-light magnetic">Get in touch</a>
+      </div>
     </div>
-  </div>
-  <div class="sunrise" aria-hidden="true">
-    <div class="sun"><canvas id="sun-canvas"></canvas></div><div class="sun-bar"></div>
-    <div class="chip chip-1"><i></i><span><b>2015</b> founded</span></div>
-    <div class="chip chip-2"><i></i><span><b>7</b> core service areas</span></div>
-    <div class="chip chip-3"><i></i><span><b>Addis Ababa</b> HQ</span></div>
-    <div class="chip chip-4"><i></i><span><b>4</b> sectors of expertise</span></div>
+    <div class="bento">
+      <div class="bt bt-1 reveal" style="--d:200ms"><canvas id="bento-dots" aria-hidden="true"></canvas><div class="in"><span class="bt-k">Our vision</span>
+        <svg viewBox="0 0 40 31" fill="#fff" aria-hidden="true"><path class="bt-dome" d="M0 20a20 20 0 0 1 40 0z"/><rect y="25" width="40" height="6"/></svg>
+        <h3>Closing Ethiopia’s digital divide</h3></div></div>
+      <div class="bt bt-2 reveal" style="--d:300ms"><span class="bt-k">Core service areas</span><div><b>7</b><small>across 4 sectors of expertise</small></div></div>
+      <div class="bt bt-3 reveal" style="--d:400ms"><span class="bt-k">Expertise</span><div class="bt-rot"><div><p>Digital learning</p><p>Agriculture</p><p>Job creation</p><p>Access to finance</p><p>Enterprise</p><p>Digital learning</p></div></div><a href="#what-we-do" class="bt-ar" aria-label="See our services"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
   </div>
   <div class="hero-scroll" aria-hidden="true"><i></i>Scroll</div>
   <div class="band" aria-label="Areas of expertise"><div class="track"></div></div>
@@ -1005,29 +1017,16 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 </script>
 
-<!-- Hero: Africa in dots, with the ExoTalent mark standing at Addis Ababa. Green sunrise rings pulse from the mark,
-     links reach out to cities across the continent one by one, a wave of light sweeps out from Addis, and dots
-     near the cursor light up. Map data: Natural Earth via world-atlas (public domain). -->
+<!-- Hero: Bento dot-wave tile -->
 <script>
 (function(){
-  /* Hero sunrise: the dome rises after the intro and is filled with flowing green lines */
+  /* Hero bento: a field of dots ripples through the vision tile */
   var RM=document.documentElement.classList.contains('rm'),hero=document.querySelector('.hero');
-  var c=document.getElementById('sun-canvas'),x=c.getContext('2d'),W=1,H=1,d=Math.min(2,devicePixelRatio||1),mx=.5,tmx=.5;
+  var c=document.getElementById('bento-dots'),x=c.getContext('2d'),W=1,H=1,d=Math.min(2,devicePixelRatio||1);
   function L(){W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d}L();new ResizeObserver(L).observe(c);
-  hero.addEventListener('pointermove',function(e){tmx=e.clientX/innerWidth},{passive:true});
-  var sunEl=document.querySelector('.sun'),srEl=document.querySelector('.sunrise');
-  function sz(){srEl.style.setProperty('--sunw',Math.min(1180,innerWidth*.96,srEl.clientHeight*3.1)+'px')}sz();new ResizeObserver(sz).observe(srEl);
-  function up(){hero.classList.add('up')}
-  if(window.__exoReady||RM)setTimeout(up,200);else{addEventListener('exo:ready',function(){setTimeout(up,250)});setTimeout(up,4500)}
-  function draw(t){mx+=(tmx-mx)*.05;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);
-    var R=W/2,cx=W/2,cy=H;x.save();x.beginPath();x.arc(cx,cy,R,Math.PI,0);x.closePath();x.clip();
-    var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#143A2A');g.addColorStop(1,'#0B2318');x.fillStyle=g;x.fillRect(0,0,W,H);
-    var n=26;for(var i=0;i<n;i++){var y0=H*(.12+i/n*.9),amp=(6+i*.9)*(1+Math.abs(mx-.5)),k=.006+i*.0002;
-      x.beginPath();for(var px=0;px<=W;px+=6){var y=y0+Math.sin(px*k+t*.9+i*.45)*amp+Math.sin(px*k*2.3-t*.6+i)*amp*.35;px?x.lineTo(px,y):x.moveTo(px,y)}
-      x.strokeStyle='rgba(25,195,125,'+(.12+.5*(i/n))+')';x.lineWidth=1;x.stroke();
-      var pp=((t*.08+i*.137)%1)*W,py=y0+Math.sin(pp*k+t*.9+i*.45)*amp+Math.sin(pp*k*2.3-t*.6+i)*amp*.35;
-      x.fillStyle='#19C37D';x.beginPath();x.arc(pp,py,1.8,0,7);x.fill()}
-    x.restore()}
+  function draw(t){x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);var sp=16;
+    for(var gy=sp/2;gy<H;gy+=sp)for(var gx=sp/2;gx<W;gx+=sp){var v=Math.sin(gx*.02+t*1.2)+Math.sin(gy*.025-t*.9)+Math.sin((gx+gy)*.012+t*.6);v=(v+3)/6;
+      x.fillStyle='rgba(25,195,125,'+(.08+v*v*.75)+')';x.beginPath();x.arc(gx,gy,.8+v*2.2,0,7);x.fill()}}
   var visible=true;new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(hero);
   function loop(now){if(visible&&!document.hidden)draw(now/1000);requestAnimationFrame(loop)}
   if(RM)draw(2);else requestAnimationFrame(loop);
