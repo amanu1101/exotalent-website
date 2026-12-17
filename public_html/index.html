@@ -83,6 +83,8 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 .header{color:var(--ink)}
 .header.scrolled{color:var(--ink);background:rgba(250,252,247,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
 .header.hide{transform:translateY(-100%)}
+.header.dark{color:#fff;background:rgba(7,26,17,.55);border-bottom-color:rgba(255,255,255,.08)}
+.header.dark .btn-sm{background:var(--accent);color:#071A11}
 .header .container{display:flex;align-items:center;justify-content:space-between;height:76px;max-width:none}
 .nav-desk{display:flex;gap:34px;font-size:14px;font-weight:500}
 .nav-desk a{position:relative;padding:4px 0}
@@ -205,26 +207,26 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
    following the thread to Vision, then on to Mission */
 .mv-head{margin-bottom:40px}
 .mv-head .h2{margin-top:18px;max-width:760px}
-.fly{position:relative;height:420vh}
-.fly-pin{position:sticky;top:84px;height:calc(100svh - 100px);border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#143A2A 0%,#0B2318 55%,#071A11 100%);color:#fff;z-index:2}
+.fly{position:relative;height:420vh;width:100vw;margin-left:calc(50% - 50vw)}
+.fly-pin{position:sticky;top:0;height:100vh;height:100svh;border-radius:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#143A2A 0%,#0B2318 55%,#071A11 100%);color:#fff;z-index:2}
 .fly-pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fly-card{position:absolute;left:50%;top:50%;width:min(560px,84vw);padding:34px 34px 30px;border-radius:24px;background:rgba(11,35,24,.72);border:1px solid rgba(25,195,125,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);will-change:transform,opacity;opacity:0;transform-origin:50% 50%}
 .fly-k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px}
 .fly-k i{flex:none;width:28px;height:1px;background:currentColor;opacity:.5}
 .fly-card h3{font-family:var(--display);font-weight:500;font-size:clamp(24px,2.6vw,36px);line-height:1.14;letter-spacing:-.025em;margin-top:18px}
 .fly-card h3 span{color:#8FA79A}
-.fly-hud{position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);pointer-events:none}
+.fly-hud{position:absolute;left:max(24px,calc(50% - 600px));right:max(24px,calc(50% - 600px));bottom:28px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);pointer-events:none}
 .fly-hud b{color:var(--accent);font-weight:400}.fly-hud em{font-style:normal}
 .fly-bar{flex:1;max-width:220px;height:2px;margin:0 16px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
 .fly-bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(var(--fp,0))}
-.fly-hint{position:absolute;left:50%;top:24px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);transition:opacity .5s;pointer-events:none}
+.fly-hint{position:absolute;left:50%;top:24px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);transition:opacity .5s;top:110px;pointer-events:none}
 @media (max-width:760px){
   .fly{height:360vh}
-  .fly-pin{top:72px;height:calc(100svh - 84px);border-radius:22px}
   .fly-card{padding:24px 22px 22px}
-  .fly-hud{left:16px;right:16px}
+  .fly-hud{left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom))}
 }
-html.rm .fly{height:auto}
+html.rm .fly{height:auto;width:auto;margin-left:0}
+html.rm .fly-pin{border-radius:28px}
 html.rm .fly-pin{position:relative;top:0;height:auto;padding:24px;display:grid;gap:16px}
 html.rm .fly-pin canvas,html.rm .fly-hud,html.rm .fly-hint{display:none}
 html.rm .fly-card{position:relative;left:auto;top:auto;width:auto;opacity:1!important;transform:none!important}
@@ -792,7 +794,7 @@ document.addEventListener('DOMContentLoaded', function(){
   /* ---------- Vision & mission: 3D fly-through along the thread ---------- */
   (function(){
     var fly=document.getElementById('fly'),pin=fly.querySelector('.fly-pin'),cv=document.getElementById('fly-canvas'),cx=cv.getContext('2d');
-    var cards=[].slice.call(pin.querySelectorAll('.fly-card')),hint=pin.querySelector('.fly-hint'),nEl=pin.querySelector('.fly-n'),tEl=pin.querySelector('.fly-t'),xEl=pin.querySelector('.fly-x');
+    var cards=[].slice.call(pin.querySelectorAll('.fly-card')),hint=pin.querySelector('.fly-hint'),nEl=pin.querySelector('.fly-n'),tEl=pin.querySelector('.fly-t'),xEl=pin.querySelector('.fly-x'),hdr=document.querySelector('.header');
     var W=1,H=1,dpr=Math.min(2,devicePixelRatio||1),F=600,Z1=0,Z2=0,p=0,vis=false;
     var stars=[];for(var i=0;i<240;i++)stars.push([(Math.random()-.5)*2400,(Math.random()-.5)*1600,Math.random()*9000]);
     function size(){W=pin.clientWidth;H=pin.clientHeight;cv.width=W*dpr;cv.height=H*dpr;F=Math.min(W,H)*.95;Z1=F*2.4;Z2=F*4.6}
@@ -839,7 +841,7 @@ document.addEventListener('DOMContentLoaded', function(){
         el.style.transform='translate(-50%,-50%) translate('+dx.toFixed(1)+'px,'+(q[1]-H/2).toFixed(1)+'px) scale('+f.toFixed(4)+')'});
     }
     function onScroll(){var r=fly.getBoundingClientRect(),span=r.height-pin.offsetHeight;p=Math.max(0,Math.min(1,(parseFloat(getComputedStyle(pin).top)-r.top)/(span||1)));
-      pin.style.setProperty('--fp',p.toFixed(3));var m=p>=.52;if(nEl.textContent!==(m?'02':'01')){nEl.textContent=m?'02':'01';tEl.textContent=m?'Mission':'Vision';xEl.textContent=m?'Next: Approach':'Next: Mission'}hint.style.opacity=p>.04?0:1}
+      pin.style.setProperty('--fp',p.toFixed(3));if(hdr)hdr.classList.toggle('dark',r.top<38&&r.bottom>76);var m=p>=.52;if(nEl.textContent!==(m?'02':'01')){nEl.textContent=m?'02':'01';tEl.textContent=m?'Mission':'Vision';xEl.textContent=m?'Next: Approach':'Next: Mission'}hint.style.opacity=p>.04?0:1}
     addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);window.exoFly=onScroll;onScroll();
     new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(pin);
     function loop(now){if(vis&&!document.hidden)draw(now);requestAnimationFrame(loop)}
