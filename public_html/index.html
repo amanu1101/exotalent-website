@@ -201,33 +201,33 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 }
 @media (prefers-reduced-motion:reduce){.ab-spin,.ab-dot{animation:none}}
 
-/* Vision & Mission: vision first, on a black panel with Ethiopia drawn in dots; mission below, a field of small logo marks (people) that fill in */
-.mv-head{margin-bottom:48px}
+/* Vision & Mission: a 3D fly-through. The section pins; scrolling moves the camera through logo-shaped portals,
+   following the thread to Vision, then on to Mission */
+.mv-head{margin-bottom:40px}
 .mv-head .h2{margin-top:18px;max-width:760px}
-.mv-v,.mv-m{position:relative;border-radius:28px;display:grid;align-items:center;gap:48px;padding:clamp(28px,5vw,72px);overflow:hidden}
-.mv-v{background:var(--forest);color:#fff;grid-template-columns:1fr 1.05fr}
-.mv-m{background:var(--soft);grid-template-columns:1.05fr 1fr;margin-top:16px}
-.mv-k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
-.mv-k b{font-weight:400;color:var(--accent)}
-.mv-m .mv-k b{color:var(--accent-text)}
-.mv-k i{flex:none;width:28px;height:1px;background:currentColor;opacity:.35}
-.mv-v h3,.mv-m h3{font-family:var(--display);font-weight:500;font-size:clamp(28px,3vw,46px);line-height:1.1;letter-spacing:-.03em;margin:26px 0 0}
-.mv-v h3 span{color:#8FA79A}.mv-m h3 span{color:var(--neutral)}
-.mv-note{margin-top:32px;display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:#A9BFB2}
-.mv-m .mv-note{color:var(--neutral)}
-.mv-note span{display:inline-flex;align-items:center;gap:8px}
-.mv-note em{width:8px;height:8px;border-radius:50%;background:#24493A;display:inline-block}
-.mv-note em.g{background:var(--accent)}
-.mv-m .mv-note em{background:#C9D6CC;border-radius:0;height:6px;width:10px;clip-path:none}
-.mv-m .mv-note em.k{background:var(--ink)}
-.mv-art2{position:relative;width:100%}
-.mv-art2 canvas{display:block;width:100%;height:auto}
-.mv-addis{position:absolute;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--forest-3);border:1px solid rgba(255,255,255,.2);padding:4px 7px;border-radius:4px;transform:translate(-50%,14px);white-space:nowrap;opacity:0;transition:opacity .6s .9s}
-.mv-v.lit .mv-addis{opacity:1}
-@media (max-width:900px){
-  .mv-v,.mv-m{grid-template-columns:1fr;gap:32px}
-  .mv-m .mv-art2{order:2}
+.fly{position:relative;height:420vh}
+.fly-pin{position:sticky;top:84px;height:calc(100svh - 100px);border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#143A2A 0%,#0B2318 55%,#071A11 100%);color:#fff;z-index:2}
+.fly-pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fly-card{position:absolute;left:50%;top:50%;width:min(560px,84vw);padding:34px 34px 30px;border-radius:24px;background:rgba(11,35,24,.72);border:1px solid rgba(25,195,125,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);will-change:transform,opacity;opacity:0;transform-origin:50% 50%}
+.fly-k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:12px}
+.fly-k i{flex:none;width:28px;height:1px;background:currentColor;opacity:.5}
+.fly-card h3{font-family:var(--display);font-weight:500;font-size:clamp(24px,2.6vw,36px);line-height:1.14;letter-spacing:-.025em;margin-top:18px}
+.fly-card h3 span{color:#8FA79A}
+.fly-hud{position:absolute;left:24px;right:24px;bottom:20px;display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5);pointer-events:none}
+.fly-hud b{color:var(--accent);font-weight:400}.fly-hud em{font-style:normal}
+.fly-bar{flex:1;max-width:220px;height:2px;margin:0 16px;background:rgba(255,255,255,.12);position:relative;overflow:hidden}
+.fly-bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(var(--fp,0))}
+.fly-hint{position:absolute;left:50%;top:24px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);transition:opacity .5s;pointer-events:none}
+@media (max-width:760px){
+  .fly{height:360vh}
+  .fly-pin{top:72px;height:calc(100svh - 84px);border-radius:22px}
+  .fly-card{padding:24px 22px 22px}
+  .fly-hud{left:16px;right:16px}
 }
+html.rm .fly{height:auto}
+html.rm .fly-pin{position:relative;top:0;height:auto;padding:24px;display:grid;gap:16px}
+html.rm .fly-pin canvas,html.rm .fly-hud,html.rm .fly-hint{display:none}
+html.rm .fly-card{position:relative;left:auto;top:auto;width:auto;opacity:1!important;transform:none!important}
 /* Approach */
 .ap-head{display:flex;flex-direction:column;gap:20px;margin-bottom:64px;max-width:680px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -539,25 +539,17 @@ main section>.container{z-index:2}
       <p class="label"><b>02</b> — Vision &amp; mission</p>
       <h2 class="h2" data-split>Closing Ethiopia’s <span class="gray">digital divide</span></h2>
     </div>
-    <article class="mv-v reveal">
-      <div>
-        <p class="mv-k"><b>01</b><i></i>Our vision</p>
-        <h3>To become the leading provider of digital solutions and capacity building <span>that closes Ethiopia’s growing digital divide.</span></h3>
-        <p class="mv-note"><span><em></em>Not yet connected</span><span><em class="g"></em>Connected</span></p>
+    <div class="fly" id="fly">
+      <div class="fly-pin">
+        <canvas id="fly-canvas" aria-hidden="true"></canvas>
+        <p class="fly-hint" aria-hidden="true">Scroll to travel</p>
+        <article class="fly-card"><p class="fly-k">01<i></i>Our vision</p><h3>To become the leading provider of digital solutions and capacity building <span>that closes Ethiopia’s growing digital divide.</span></h3></article>
+        <article class="fly-card"><p class="fly-k">02<i></i>Our mission</p><h3>To deliver tailored digital solutions to systemic problems in Ethiopia’s economy, <span>empowering people who lack digital access.</span></h3></article>
+        <div class="fly-hud" aria-hidden="true"><span><b class="fly-n">01</b> / 02 <em class="fly-t">Vision</em></span><span class="fly-bar"><i></i></span><span class="fly-x">Next: Mission</span></div>
       </div>
-      <div class="mv-art2" aria-hidden="true"><canvas id="mv-eth"></canvas><span class="mv-addis">Addis Ababa</span></div>
-    </article>
-    <article class="mv-m reveal">
-      <div>
-        <p class="mv-k"><b>02</b><i></i>Our mission</p>
-        <h3>To deliver tailored digital solutions to systemic problems in Ethiopia’s economy, <span>empowering people who lack digital access.</span></h3>
-        <p class="mv-note"><span><em></em>Without access</span><span><em class="k"></em>Empowered</span></p>
-      </div>
-      <div class="mv-art2" aria-hidden="true"><canvas id="mv-ppl"></canvas></div>
-    </article>
+    </div>
   </div>
 </section>
-<script id="eth-data" type="application/json">{"w":420,"h":340,"s":8,"a":[162,175],"p":[140,20,148,20,172,20,108,28,124,28,140,28,148,28,156,28,164,28,172,28,180,28,188,28,196,28,204,28,108,36,116,36,124,36,132,36,140,36,148,36,156,36,164,36,172,36,180,36,188,36,196,36,204,36,212,36,220,36,100,44,108,44,116,44,124,44,132,44,140,44,148,44,156,44,164,44,172,44,180,44,188,44,196,44,204,44,212,44,220,44,100,52,108,52,116,52,124,52,132,52,140,52,148,52,156,52,164,52,172,52,180,52,188,52,196,52,204,52,212,52,220,52,228,52,100,60,108,60,116,60,124,60,132,60,140,60,148,60,156,60,164,60,172,60,180,60,188,60,196,60,204,60,212,60,220,60,228,60,236,60,244,60,92,68,100,68,108,68,116,68,124,68,132,68,140,68,148,68,156,68,164,68,172,68,180,68,188,68,196,68,204,68,212,68,220,68,228,68,236,68,244,68,84,76,92,76,100,76,108,76,116,76,124,76,132,76,140,76,148,76,156,76,164,76,172,76,180,76,188,76,196,76,204,76,212,76,220,76,228,76,236,76,244,76,252,76,76,84,84,84,92,84,100,84,108,84,116,84,124,84,132,84,140,84,148,84,156,84,164,84,172,84,180,84,188,84,196,84,204,84,212,84,220,84,228,84,236,84,244,84,252,84,76,92,84,92,92,92,100,92,108,92,116,92,124,92,132,92,140,92,148,92,156,92,164,92,172,92,180,92,188,92,196,92,204,92,212,92,220,92,228,92,236,92,244,92,252,92,68,100,76,100,84,100,92,100,100,100,108,100,116,100,124,100,132,100,140,100,148,100,156,100,164,100,172,100,180,100,188,100,196,100,204,100,212,100,220,100,228,100,236,100,244,100,68,108,76,108,84,108,92,108,100,108,108,108,116,108,124,108,132,108,140,108,148,108,156,108,164,108,172,108,180,108,188,108,196,108,204,108,212,108,220,108,228,108,236,108,244,108,60,116,68,116,76,116,84,116,92,116,100,116,108,116,116,116,124,116,132,116,140,116,148,116,156,116,164,116,172,116,180,116,188,116,196,116,204,116,212,116,220,116,228,116,236,116,244,116,60,124,68,124,76,124,84,124,92,124,100,124,108,124,116,124,124,124,132,124,140,124,148,124,156,124,164,124,172,124,180,124,188,124,196,124,204,124,212,124,220,124,228,124,236,124,244,124,252,124,260,124,268,124,44,132,52,132,60,132,68,132,76,132,84,132,92,132,100,132,108,132,116,132,124,132,132,132,140,132,148,132,156,132,164,132,172,132,180,132,188,132,196,132,204,132,212,132,220,132,228,132,236,132,244,132,252,132,260,132,268,132,44,140,52,140,60,140,68,140,76,140,84,140,92,140,100,140,108,140,116,140,124,140,132,140,140,140,148,140,156,140,164,140,172,140,180,140,188,140,196,140,204,140,212,140,220,140,228,140,236,140,244,140,252,140,260,140,268,140,44,148,52,148,60,148,68,148,76,148,84,148,92,148,100,148,108,148,116,148,124,148,132,148,140,148,148,148,156,148,164,148,172,148,180,148,188,148,196,148,204,148,212,148,220,148,228,148,236,148,244,148,252,148,260,148,268,148,276,148,44,156,52,156,60,156,68,156,76,156,84,156,92,156,100,156,108,156,116,156,124,156,132,156,140,156,148,156,156,156,164,156,172,156,180,156,188,156,196,156,204,156,212,156,220,156,228,156,236,156,244,156,252,156,260,156,268,156,276,156,284,156,36,164,44,164,52,164,60,164,68,164,76,164,84,164,92,164,100,164,108,164,116,164,124,164,132,164,140,164,148,164,156,164,164,164,172,164,180,164,188,164,196,164,204,164,212,164,220,164,228,164,236,164,244,164,252,164,260,164,268,164,276,164,284,164,36,172,44,172,52,172,60,172,68,172,76,172,84,172,92,172,100,172,108,172,116,172,124,172,132,172,140,172,148,172,156,172,164,172,172,172,180,172,188,172,196,172,204,172,212,172,220,172,228,172,236,172,244,172,252,172,260,172,268,172,276,172,284,172,292,172,300,172,36,180,44,180,52,180,60,180,68,180,76,180,84,180,92,180,100,180,108,180,116,180,124,180,132,180,140,180,148,180,156,180,164,180,172,180,180,180,188,180,196,180,204,180,212,180,220,180,228,180,236,180,244,180,252,180,260,180,268,180,276,180,284,180,292,180,300,180,308,180,316,180,36,188,44,188,52,188,60,188,68,188,76,188,84,188,92,188,100,188,108,188,116,188,124,188,132,188,140,188,148,188,156,188,164,188,172,188,180,188,188,188,196,188,204,188,212,188,220,188,228,188,236,188,244,188,252,188,260,188,268,188,276,188,284,188,292,188,300,188,308,188,316,188,324,188,332,188,340,188,12,196,20,196,28,196,36,196,44,196,52,196,60,196,68,196,76,196,84,196,92,196,100,196,108,196,116,196,124,196,132,196,140,196,148,196,156,196,164,196,172,196,180,196,188,196,196,196,204,196,212,196,220,196,228,196,236,196,244,196,252,196,260,196,268,196,276,196,284,196,292,196,300,196,308,196,316,196,324,196,332,196,340,196,348,196,356,196,364,196,12,204,20,204,28,204,36,204,44,204,52,204,60,204,68,204,76,204,84,204,92,204,100,204,108,204,116,204,124,204,132,204,140,204,148,204,156,204,164,204,172,204,180,204,188,204,196,204,204,204,212,204,220,204,228,204,236,204,244,204,252,204,260,204,268,204,276,204,284,204,292,204,300,204,308,204,316,204,324,204,332,204,340,204,348,204,356,204,364,204,372,204,380,204,388,204,396,204,404,204,412,204,28,212,36,212,44,212,52,212,60,212,68,212,76,212,84,212,92,212,100,212,108,212,116,212,124,212,132,212,140,212,148,212,156,212,164,212,172,212,180,212,188,212,196,212,204,212,212,212,220,212,228,212,236,212,244,212,252,212,260,212,268,212,276,212,284,212,292,212,300,212,308,212,316,212,324,212,332,212,340,212,348,212,356,212,364,212,372,212,380,212,388,212,396,212,404,212,36,220,44,220,52,220,60,220,68,220,76,220,84,220,92,220,100,220,108,220,116,220,124,220,132,220,140,220,148,220,156,220,164,220,172,220,180,220,188,220,196,220,204,220,212,220,220,220,228,220,236,220,244,220,252,220,260,220,268,220,276,220,284,220,292,220,300,220,308,220,316,220,324,220,332,220,340,220,348,220,356,220,364,220,372,220,380,220,388,220,396,220,44,228,52,228,60,228,68,228,76,228,84,228,92,228,100,228,108,228,116,228,124,228,132,228,140,228,148,228,156,228,164,228,172,228,180,228,188,228,196,228,204,228,212,228,220,228,228,228,236,228,244,228,252,228,260,228,268,228,276,228,284,228,292,228,300,228,308,228,316,228,324,228,332,228,340,228,348,228,356,228,364,228,372,228,380,228,388,228,52,236,60,236,68,236,76,236,84,236,92,236,100,236,108,236,116,236,124,236,132,236,140,236,148,236,156,236,164,236,172,236,180,236,188,236,196,236,204,236,212,236,220,236,228,236,236,236,244,236,252,236,260,236,268,236,276,236,284,236,292,236,300,236,308,236,316,236,324,236,332,236,340,236,348,236,356,236,364,236,372,236,380,236,60,244,68,244,76,244,84,244,92,244,100,244,108,244,116,244,124,244,132,244,140,244,148,244,156,244,164,244,172,244,180,244,188,244,196,244,204,244,212,244,220,244,228,244,236,244,244,244,252,244,260,244,268,244,276,244,284,244,292,244,300,244,308,244,316,244,324,244,332,244,340,244,348,244,356,244,364,244,60,252,68,252,76,252,84,252,92,252,100,252,108,252,116,252,124,252,132,252,140,252,148,252,156,252,164,252,172,252,180,252,188,252,196,252,204,252,212,252,220,252,228,252,236,252,244,252,252,252,260,252,268,252,276,252,284,252,292,252,300,252,308,252,316,252,324,252,332,252,340,252,348,252,356,252,364,252,60,260,68,260,76,260,84,260,92,260,100,260,108,260,116,260,124,260,132,260,140,260,148,260,156,260,164,260,172,260,180,260,188,260,196,260,204,260,212,260,220,260,228,260,236,260,244,260,252,260,260,260,268,260,276,260,284,260,292,260,300,260,308,260,316,260,324,260,332,260,340,260,348,260,356,260,68,268,76,268,84,268,92,268,100,268,108,268,116,268,124,268,132,268,140,268,148,268,156,268,164,268,172,268,180,268,188,268,196,268,204,268,212,268,220,268,228,268,236,268,244,268,252,268,260,268,268,268,276,268,284,268,292,268,300,268,308,268,316,268,324,268,332,268,340,268,348,268,84,276,92,276,100,276,108,276,116,276,124,276,132,276,140,276,148,276,156,276,164,276,172,276,180,276,188,276,196,276,204,276,212,276,220,276,228,276,236,276,244,276,252,276,260,276,268,276,276,276,284,276,292,276,300,276,308,276,316,276,324,276,332,276,340,276,84,284,92,284,100,284,108,284,116,284,124,284,132,284,140,284,148,284,156,284,164,284,172,284,180,284,188,284,196,284,204,284,212,284,220,284,228,284,236,284,244,284,252,284,260,284,268,284,276,284,284,284,292,284,300,284,308,284,316,284,324,284,332,284,84,292,92,292,100,292,108,292,116,292,124,292,132,292,140,292,148,292,156,292,164,292,172,292,180,292,188,292,196,292,204,292,212,292,220,292,228,292,236,292,244,292,252,292,260,292,268,292,276,292,284,292,92,300,100,300,108,300,116,300,124,300,132,300,140,300,148,300,156,300,164,300,172,300,180,300,188,300,196,300,204,300,212,300,220,300,228,300,236,300,244,300,252,300,260,300,268,300,276,300,124,308,132,308,140,308,148,308,156,308,164,308,172,308,180,308,188,308,196,308,204,308,228,308,236,308,244,308,252,308,140,316,148,316,156,316,164,316,172,316,180,316,188,316,164,324,172,324,180,324]}</script>
 
 <section class="section" id="approach" data-node="Approach" style="padding-top:40px">
   <div class="container">
@@ -797,43 +789,61 @@ document.addEventListener('DOMContentLoaded', function(){
   addEventListener('scroll',scrub,{passive:true});addEventListener('resize',scrub);scrub();
   window.exoScrub=scrub;
 
-  /* ---------- Vision: Ethiopia lights up from Addis. Mission: marks fill in on scroll ---------- */
+  /* ---------- Vision & mission: 3D fly-through along the thread ---------- */
   (function(){
-    var D=JSON.parse(document.getElementById('eth-data').textContent),cv=document.getElementById('mv-eth'),cx=cv.getContext('2d'),box=cv.closest('.mv-v'),lab=box.querySelector('.mv-addis');
-    var pts=[];for(var i=0;i<D.p.length;i+=2){var x=D.p[i],y=D.p[i+1];pts.push({x:x,y:y,d:Math.hypot(x-D.a[0],y-D.a[1])})}
-    var maxd=Math.max.apply(null,pts.map(function(p){return p.d})),t0=null,dpr=Math.min(2,devicePixelRatio||1);
-    cv.width=D.w*dpr;cv.height=D.h*dpr;cx.scale(dpr,dpr);
-    lab.style.left=(D.a[0]/D.w*100)+'%';lab.style.top=(D.a[1]/D.h*100)+'%';
-    function draw(t){
-      var e=t0===null?0:RM?99:(t-t0)/1000;cx.clearRect(0,0,D.w,D.h);
-      var front=e/2.2*maxd;
-      pts.forEach(function(p){
-        var k=Math.max(0,Math.min(1,(front-p.d)/40)),r=1.6+k*.6;
-        cx.fillStyle=k>0?'rgba('+Math.round(36+(25-36)*k)+','+Math.round(73+(195-73)*k)+','+Math.round(58+(125-58)*k)+',1)':'#24493A';
-        cx.beginPath();cx.arc(p.x,p.y,r,0,7);cx.fill();
-      });
-      var ax=D.a[0],ay=D.a[1];
-      if(t0!==null&&!RM){var ph=(e%2.4)/2.4;cx.strokeStyle='rgba(25,195,125,'+(1-ph)*.6+')';cx.lineWidth=1;cx.beginPath();cx.arc(ax,ay,6+ph*34,0,7);cx.stroke()}
-      cx.fillStyle='#fff';cx.beginPath();cx.moveTo(ax-9,ay-1);cx.arc(ax,ay-1,9,Math.PI,0);cx.closePath();cx.fill();cx.fillRect(ax-9,ay+1.5,18,2.6);
-      if(vis&&t0!==null&&!RM)requestAnimationFrame(draw);
+    var fly=document.getElementById('fly'),pin=fly.querySelector('.fly-pin'),cv=document.getElementById('fly-canvas'),cx=cv.getContext('2d');
+    var cards=[].slice.call(pin.querySelectorAll('.fly-card')),hint=pin.querySelector('.fly-hint'),nEl=pin.querySelector('.fly-n'),tEl=pin.querySelector('.fly-t'),xEl=pin.querySelector('.fly-x');
+    var W=1,H=1,dpr=Math.min(2,devicePixelRatio||1),F=600,Z1=0,Z2=0,p=0,vis=false;
+    var stars=[];for(var i=0;i<240;i++)stars.push([(Math.random()-.5)*2400,(Math.random()-.5)*1600,Math.random()*9000]);
+    function size(){W=pin.clientWidth;H=pin.clientHeight;cv.width=W*dpr;cv.height=H*dpr;F=Math.min(W,H)*.95;Z1=F*2.4;Z2=F*4.6}
+    size();new ResizeObserver(size).observe(pin);
+    function thX(z){return Math.sin(z*.0016)*Math.min(W*.32,300)}
+    function thY(z){return Math.cos(z*.0011)*Math.min(H*.18,130)+40}
+    function cam(p){ // camera z, with a hold at each statement
+      var k=[[0,0],[.22,Z1-F],[.42,Z1-F],[.6,Z2-F],[.86,Z2-F],[1,Z2-F*.75]];
+      for(var i=1;i<k.length;i++)if(p<=k[i][0]){var a=k[i-1],b=k[i],t=(p-a[0])/(b[0]-a[0]||1);t=t*t*(3-2*t);return a[1]+(b[1]-a[1])*t}
+      return k[k.length-1][1];
     }
-    var vis=false;
-    new IntersectionObserver(function(es){es.forEach(function(en){vis=en.isIntersecting;if(vis){if(t0===null){t0=performance.now();box.classList.add('lit')}requestAnimationFrame(draw)}})},{threshold:.35}).observe(box);
-    draw(0);
-
-    var pc=document.getElementById('mv-ppl'),px=pc.getContext('2d'),mb=pc.closest('.mv-m'),C=18,R=11,cw=24,ch=26,W=C*cw,H=R*ch;
-    pc.width=W*dpr;pc.height=H*dpr;px.scale(dpr,dpr);
-    var ord=[];for(var j=0;j<C*R;j++)ord.push({i:j,o:Math.random()});ord.sort(function(a,b){return a.o-b.o});
-    var rank=[];ord.forEach(function(o,n){rank[o.i]=n});
-    var lastN=-1;
-    function ppl(){
-      var r=mb.getBoundingClientRect(),p=RM?.72:Math.max(0,Math.min(.72,(innerHeight*.9-r.top)/(r.height+innerHeight*.3)*1.1));
-      var n=Math.round(p*C*R);if(n===lastN)return;lastN=n;px.clearRect(0,0,W,H);
-      for(var j=0;j<C*R;j++){var c=j%C,rw=(j/C)|0,x=c*cw+cw/2,y=rw*ch+ch/2,on=rank[j]<n,g=on&&rank[j]%9===0;
-        px.fillStyle=g?'#19C37D':on?'#0E2A1E':'#C9D6CC';
-        px.beginPath();px.moveTo(x-7,y+1);px.arc(x,y+1,7,Math.PI,0);px.closePath();px.fill();px.fillRect(x-7,y+3.6,14,2.4)}
+    function P(x,y,dz){var f=F/dz;return [W/2+x*f,H/2+y*f,f]}
+    function draw(now){
+      var t=now/1000,cz=cam(p);cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+      for(var i=0;i<stars.length;i++){var st=stars[i],dz=((st[2]-cz)%9000+9000)%9000+20;if(dz<40)continue;var q=P(st[0],st[1],dz);if(q[0]<0||q[0]>W||q[1]<0||q[1]>H)continue;
+        var a=Math.min(1,(9000-dz)/3000)*.45;cx.fillStyle='rgba(25,195,125,'+a+')';cx.beginPath();cx.arc(q[0],q[1],Math.max(.5,1.6*q[2]),0,7);cx.fill()}
+      // logo-shaped portals: a dome arch over its bar
+      var gap=F*.55,first=Math.ceil((cz+60)/gap)*gap;
+      for(var z=first+gap*14;z>=first;z-=gap){var dz=z-cz;if(dz<60)continue;
+        var R=Math.min(W,H)*.62,f=F/dz,a=Math.min(1,(gap*15-dz)/(gap*6))*Math.min(1,(dz-60)/(F*.5));
+        var sx=W/2+thX(z)*.35*f,sy=H/2+60*f,r=R*f;
+        cx.strokeStyle='rgba(255,255,255,'+(.16*a)+')';cx.lineWidth=Math.max(.6,2*f);
+        cx.beginPath();cx.arc(sx,sy,r,Math.PI,0);cx.stroke();
+        cx.fillStyle='rgba(25,195,125,'+(.14*a)+')';cx.fillRect(sx-r,sy+r*.25,r*2,Math.max(1,r*.06));
+      }
+      // the thread: comes in from the top of the panel and winds ahead through the portals
+      cx.lineCap='round';cx.lineJoin='round';
+      var pts=[];for(var z=cz+F*.25;z<cz+F*9;z+=24)pts.push(P(thX(z),thY(z),z-cz));
+      var last=pts[pts.length-1],g=cx.createLinearGradient(W/2,0,last[0],last[1]);g.addColorStop(0,'rgba(25,195,125,1)');g.addColorStop(1,'rgba(25,195,125,0)');
+      cx.strokeStyle=g;cx.beginPath();cx.moveTo(W/2,-4);var q0=pts[0];cx.quadraticCurveTo(W/2,q0[1]*.5,q0[0],q0[1]);
+      for(var i=1;i<pts.length;i++)cx.lineTo(pts[i][0],pts[i][1]);
+      cx.lineWidth=2.4;cx.stroke();
+      var lp=(t*.3)%1,lq=pts[Math.floor(lp*(pts.length-1))];cx.fillStyle='#fff';cx.beginPath();cx.arc(lq[0],lq[1],Math.max(1.5,3*lq[2]),0,7);cx.fill();
+      // glowing nodes where the thread meets each statement
+      [Z1,Z2].forEach(function(zc){var dz=zc-cz;if(dz<30)return;var q=P(thX(zc),thY(zc),dz),r=Math.max(2,7*q[2]);
+        cx.fillStyle='rgba(25,195,125,.25)';cx.beginPath();cx.arc(q[0],q[1],r*2.4+Math.sin(t*3)*r*.4,0,7);cx.fill();
+        cx.fillStyle='#19C37D';cx.beginPath();cx.arc(q[0],q[1],r,0,7);cx.fill()});
+      cards.forEach(function(el,k){var zc=k?Z2:Z1,dz=zc-cz;
+        if(dz<40){el.style.opacity=0;el.style.visibility='hidden';return}
+        var f=F/dz,q=P(thX(zc)*.2,-thY(zc)*.25,dz);
+        var o=Math.max(0,Math.min(1,(dz-F*.35)/(F*.35))*Math.min(1,(F*3.2-dz)/(F*1.2)));
+        el.style.opacity=o.toFixed(3);el.style.visibility=o<.01?'hidden':'visible';
+        var dx=q[0]-W/2,lim=Math.max(0,(W-el.offsetWidth*f)/2-14);dx=Math.max(-lim,Math.min(lim,dx));
+        el.style.transform='translate(-50%,-50%) translate('+dx.toFixed(1)+'px,'+(q[1]-H/2).toFixed(1)+'px) scale('+f.toFixed(4)+')'});
     }
-    addEventListener('scroll',ppl,{passive:true});addEventListener('resize',ppl);window.exoPpl=ppl;ppl();
+    function onScroll(){var r=fly.getBoundingClientRect(),span=r.height-pin.offsetHeight;p=Math.max(0,Math.min(1,(parseFloat(getComputedStyle(pin).top)-r.top)/(span||1)));
+      pin.style.setProperty('--fp',p.toFixed(3));var m=p>=.52;if(nEl.textContent!==(m?'02':'01')){nEl.textContent=m?'02':'01';tEl.textContent=m?'Mission':'Vision';xEl.textContent=m?'Next: Approach':'Next: Mission'}hint.style.opacity=p>.04?0:1}
+    addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);window.exoFly=onScroll;onScroll();
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(pin);
+    function loop(now){if(vis&&!document.hidden)draw(now);requestAnimationFrame(loop)}
+    if(!RM)requestAnimationFrame(loop);
   })();
 
   /* ---------- Reveals + counters ---------- */
@@ -901,7 +911,7 @@ document.addEventListener('DOMContentLoaded', function(){
     var fb=footer.getBoundingClientRect(),rise=Math.max(0,Math.min(1,(fb.bottom-innerHeight)/(innerHeight*.5)));
     fmark.style.setProperty('--rise',RM?0:rise.toFixed(3));
   }
-  if(lenis){lenis.on('scroll',onScroll);lenis.on('scroll',scrub);lenis.on('scroll',window.exoPpl)}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+  if(lenis){lenis.on('scroll',onScroll);lenis.on('scroll',scrub);lenis.on('scroll',window.exoFly)}addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 
   /* ---------- The thread ---------- */
   var th=document.getElementById('thread'),main=document.getElementById('main');
@@ -923,6 +933,7 @@ document.addEventListener('DOMContentLoaded', function(){
       var x=narrow?10:L,y=lb.y+8;
       if(name==='Work'){x=narrow?10:Rr;y=sb.y+sb.h/2}
       pts.push({x:x,y:y,node:name});
+      if(sec.id==='mission'&&!document.documentElement.classList.contains('rm')){var fb=topOf(document.getElementById('fly'));pts.push({x:L,y:fb.y-28},{x:C,y:fb.y+40},{x:C,y:fb.y+fb.h-30})}
       if(sec.id==='what-we-do'&&!narrow){var wb=topOf(document.getElementById('wd'));pts.push({x:L,y:wb.y-150},{x:C,y:wb.y+16},{x:C,y:wb.y+wb.h-16})}
     });
     var ft=document.querySelector('.footer');
