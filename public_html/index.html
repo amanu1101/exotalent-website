@@ -273,20 +273,51 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 /* Team */
 .head-row{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
 .head-row .lede{max-width:380px;font-size:17px}
-.team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.tm-card{display:flex;flex-direction:column;gap:12px}
-.tm-photo{position:relative;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:var(--dark)}
-.tm-photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .9s var(--ease),filter .9s}
-.tm-card:hover .tm-photo img{transform:scale(1.05);filter:grayscale(.2)}
-.tm-role{position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:rgba(11,35,24,.78);backdrop-filter:blur(6px);border-radius:999px;padding:7px 12px}
-.tm-name{font-family:var(--display);font-size:22px;font-weight:500;letter-spacing:-.01em;padding:4px 4px 0}
-.tm-bio{font-size:14px;color:var(--body);padding:0 4px}
-.tm-links{display:flex;gap:8px;padding:6px 4px 0}
-.tm-links a{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .3s,color .3s}
-.tm-links a:hover{background:var(--primary);border-color:var(--primary);color:#fff}
-@media (max-width:1000px){.team{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.team{grid-template-columns:1fr}}
-
+/* Team: an interactive roster. Names on the left; the portrait, role and bio on a forest stage that changes as you point at a name */
+.team{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:stretch}
+.tm-list{position:relative;z-index:3;background:var(--white);display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tm-row{position:relative;display:grid;grid-template-columns:46px 1fr auto;align-items:center;gap:16px;padding:26px 8px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;text-align:left;font:inherit;color:inherit}
+.tm-row::before{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent);transition:width .7s var(--ease)}
+.tm-row.on::before{width:100%}
+.tm-i{font-family:var(--mono);font-size:12px;color:var(--neutral)}
+.tm-row.on .tm-i{color:var(--accent-text)}
+.tm-nm{font-family:var(--display);font-weight:500;font-size:clamp(26px,2.8vw,42px);letter-spacing:-.03em;line-height:1.05;color:var(--moss,#7F9187);transition:color .4s,transform .6s var(--ease)}
+.tm-row.on .tm-nm,.tm-row:hover .tm-nm{color:var(--ink)}
+.tm-row.on .tm-nm{transform:translateX(8px)}
+.tm-rl{display:block;font-family:var(--sans);font-size:13px;font-weight:400;letter-spacing:0;color:var(--neutral);margin-top:6px}
+.tm-thumb{width:52px;height:52px;border-radius:50%;overflow:hidden;opacity:.55;filter:grayscale(1);transition:opacity .4s,filter .4s,transform .6s var(--ease)}
+.tm-thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.tm-row.on .tm-thumb{opacity:1;filter:none;transform:scale(1.08)}
+.tm-stage{position:relative;z-index:3;border-radius:28px;background:var(--forest);color:#fff;overflow:hidden;min-height:620px;display:grid;grid-template-columns:1fr 1fr}
+.tm-pics{position:relative;overflow:hidden}
+.tm-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;opacity:0;transform:scale(1.08);clip-path:inset(100% 0 0 0);transition:opacity .2s .5s,transform 1.2s var(--ease),clip-path .9s var(--ease)}
+.tm-pics img.on{opacity:1;transform:none;clip-path:inset(0 0 0 0);transition:opacity .2s,transform 1.2s var(--ease),clip-path .9s var(--ease);z-index:1}
+.tm-pics::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(11,35,24,.55));z-index:2}
+.tm-info{position:relative;padding:36px 32px;display:flex;flex-direction:column}
+.tm-info::before{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:110px;border-radius:220px 220px 0 0;background:var(--accent);opacity:.12}
+.tm-count{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:rgba(255,255,255,.5);display:flex;justify-content:space-between}
+.tm-count b{color:var(--accent);font-weight:400}
+.tm-body{margin-top:auto;transition:opacity .35s,transform .5s var(--ease)}
+.tm-body.out{opacity:0;transform:translateY(14px)}
+.tm-body .k{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tm-body h3{font-family:var(--display);font-weight:500;font-size:clamp(28px,2.6vw,38px);letter-spacing:-.03em;line-height:1.08;margin:14px 0 16px}
+.tm-body p{font-size:15px;line-height:1.65;color:#C9D8CF}
+.tm-links{display:flex;gap:8px;margin-top:26px}
+.tm-links a{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;transition:background .3s,color .3s,border-color .3s}
+.tm-links a:hover{background:var(--accent);border-color:var(--accent);color:var(--ink)}
+.tm-nav{display:flex;gap:8px;margin-top:22px}
+.tm-nav button{width:42px;height:42px;border-radius:50%;background:#fff;color:var(--ink);border:0;cursor:pointer;display:grid;place-items:center;transition:background .3s}
+.tm-nav button:hover{background:var(--accent)}
+@media (max-width:1000px){
+  .team{grid-template-columns:1fr}
+  .tm-list{order:2}
+  .tm-stage{min-height:0;grid-template-columns:1fr}
+  .tm-pics{aspect-ratio:4/4.2}
+  .tm-info{padding:26px 24px 28px}
+  .tm-body{margin-top:18px}
+  .tm-row{padding:18px 4px;grid-template-columns:34px 1fr auto}
+  .tm-thumb{width:44px;height:44px}
+}
 /* Gallery */
 .gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:230px 230px;gap:12px}
 .gal-tile{border-radius:20px;overflow:hidden;background:var(--soft)}
@@ -677,21 +708,35 @@ document.addEventListener('DOMContentLoaded', function(){
 
   var CDN="https://cdn.b12.io/client_media/Qo0F70B1/";
   var TEAM=[
-    {n:"Wondwosson Mitiku",r:"CEO & Managing Director",img:CDN+"cfbb8fce-8f8b-11ef-ac55-0242ac110002-JPG-regular_image.jpeg",li:"https://www.linkedin.com/in/wondwosson-mitiku-5645224",b:"Specialises in helping new businesses get off the ground: designing learning programmes, building public–private partnerships and long-term strategy. He has trained and mentored young founders and launched new ventures as a business and project manager."},
-    {n:"Gillian Brewin",r:"Co-Founder",img:CDN+"57c6b265-ef8b-11f0-8a9d-0242ac110002-png-regular_image.png",b:"A strategic thinker connecting industry and education so young people gain better experience and exposure. She uses action research to shape new policies and systems, working with young people in an entrepreneurial, empowering way."},
+    {n:"Wondwosson Mitiku",r:"CEO & Managing Director",img:"assets/images/team/wondwosson-mitiku.jpg",li:"https://www.linkedin.com/in/wondwosson-mitiku-5645224",b:"Specialises in helping new businesses get off the ground: designing learning programmes, building public–private partnerships and long-term strategy. He has trained and mentored young founders and launched new ventures as a business and project manager."},
+    {n:"Gillian Brewin",r:"Co-Founder",img:"assets/images/team/gillian-brewin.jpg",b:"A strategic thinker connecting industry and education so young people gain better experience and exposure. She uses action research to shape new policies and systems, working with young people in an entrepreneurial, empowering way."},
     {n:"Ergibe Getachew",r:"Chief Marketing Officer",img:CDN+"c177419e-8f8e-11ef-ba49-0242ac110002-jpg-regular_image.jpeg",b:"A marketing leader with a record of driving business growth and shaping brand perception, leading high-impact campaigns that raise brand profile and deepen customer connection."},
-    {n:"Samuel Abrham",r:"Operations Officer",img:CDN+"8ffb6732-8f8c-11ef-a850-0242ac110002-jpg-regular_image.jpeg",b:"An analytics professional who turns complex data into practical direction and leads capable teams, helping organisations make decisions that support growth and efficiency."}
+    {n:"Samuel Abrham",r:"Operations Officer",img:"assets/images/team/samuel-abrham.jpg",b:"An analytics professional who turns complex data into practical direction and leads capable teams, helping organisations make decisions that support growth and efficiency."}
   ];
   var tg=document.getElementById('team-grid');
   var mailI='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
   var liI='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.5c0-1.3 0-3-1.85-3s-2.13 1.44-2.13 2.9V21H9z"/></svg>';
+  var arL='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',arR='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  var list=document.createElement('div');list.className='tm-list reveal';
+  var stage=document.createElement('div');stage.className='tm-stage reveal';stage.style.setProperty('--d','120ms');
+  stage.innerHTML='<div class="tm-pics">'+TEAM.map(function(m,k){return '<img'+(k?'':' class="on"')+' loading="lazy" alt="Portrait of '+esc(m.n)+'" src="'+m.img+'">'}).join('')+'</div>'+
+    '<div class="tm-info"><div class="tm-count"><span><b class="tm-n">01</b> / 0'+TEAM.length+'</span><span>Leadership</span></div><div class="tm-body"></div>'+
+    '<div class="tm-nav"><button type="button" aria-label="Previous person">'+arL+'</button><button type="button" aria-label="Next person">'+arR+'</button></div></div>';
   TEAM.forEach(function(m,k){
-    var a=document.createElement('article');a.className='reveal';a.style.setProperty('--d',(k*90)+'ms');
-    a.innerHTML='<div class="tm-card"><div class="tm-photo"><img loading="lazy" alt="Portrait of '+esc(m.n)+'" src="'+m.img+'"><span class="tm-role">'+esc(m.r)+'</span></div><span class="tm-name">'+esc(m.n)+'</span><span class="tm-bio">'+esc(m.b)+'</span></div>'+
-      '<div class="tm-links">'+(m.li?'<a href="'+m.li+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(m.n)+' on LinkedIn">'+liI+'</a>':'')+
-      '<a href="mailto:info@exotalentafrica.com?subject='+encodeURIComponent('For '+m.n)+'" aria-label="Email '+esc(m.n)+'">'+mailI+'</a></div>';
-    tg.appendChild(a);
+    var r=document.createElement('button');r.type='button';r.className='tm-row'+(k?'':' on');
+    r.innerHTML='<span class="tm-i">0'+(k+1)+'</span><span class="tm-nm">'+esc(m.n)+'<span class="tm-rl">'+esc(m.r)+'</span></span><span class="tm-thumb"><img loading="lazy" alt="" src="'+m.img+'"></span>';
+    list.appendChild(r);
   });
+  tg.appendChild(list);tg.appendChild(stage);
+  var rowsT=[].slice.call(list.children),picsT=[].slice.call(stage.querySelectorAll('.tm-pics img')),bodyT=stage.querySelector('.tm-body'),nT=stage.querySelector('.tm-n'),curT=-1,tmT=null;
+  function fillT(k){var m=TEAM[k];bodyT.innerHTML='<span class="k">'+esc(m.r)+'</span><h3>'+esc(m.n)+'</h3><p>'+esc(m.b)+'</p><div class="tm-links">'+(m.li?'<a href="'+m.li+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(m.n)+' on LinkedIn">'+liI+'</a>':'')+'<a href="mailto:info@exotalentafrica.com?subject='+encodeURIComponent('For '+m.n)+'" aria-label="Email '+esc(m.n)+'">'+mailI+'</a></div>'}
+  function showT(k){k=(k+TEAM.length)%TEAM.length;if(k===curT)return;curT=k;
+    rowsT.forEach(function(r,i){r.classList.toggle('on',i===k);r.setAttribute('aria-pressed',i===k)});
+    picsT.forEach(function(im,i){im.classList.toggle('on',i===k)});nT.textContent='0'+(k+1);
+    bodyT.classList.add('out');clearTimeout(tmT);tmT=setTimeout(function(){fillT(k);bodyT.classList.remove('out')},RM?0:260)}
+  rowsT.forEach(function(r,i){r.addEventListener('click',function(){showT(i)});if(fine)r.addEventListener('mouseenter',function(){showT(i)})});
+  var navT=stage.querySelectorAll('.tm-nav button');navT[0].addEventListener('click',function(){showT(curT-1)});navT[1].addEventListener('click',function(){showT(curT+1)});
+  fillT(0);curT=0;
 
   /* ---------- Split-word headings ---------- */
   document.querySelectorAll('[data-split]').forEach(function(el){
