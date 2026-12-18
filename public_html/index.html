@@ -196,7 +196,7 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
    following the thread to Vision, then on to Mission */
 .mv-head{margin-bottom:40px}
 .mv-head .h2{margin-top:18px;max-width:760px}
-.fly{position:relative;height:420vh;width:100vw;margin-left:calc(50% - 50vw)}
+.fly{position:relative;height:560vh;width:100vw;margin-left:calc(50% - 50vw)}
 .fly-pin{position:sticky;top:0;height:100vh;height:100svh;border-radius:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 45%,#143A2A 0%,#0B2318 55%,#071A11 100%);color:#fff;z-index:2}
 .fly-pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .fly-card{position:absolute;left:50%;top:50%;width:min(560px,84vw);padding:34px 34px 30px;border-radius:24px;background:rgba(11,35,24,.72);border:1px solid rgba(25,195,125,.28);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);will-change:transform,opacity;opacity:0;transform-origin:50% 50%}
@@ -210,7 +210,7 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 .fly-bar i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(var(--fp,0))}
 .fly-hint{position:absolute;left:50%;top:24px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);transition:opacity .5s;top:110px;pointer-events:none}
 @media (max-width:760px){
-  .fly{height:360vh}
+  .fly{height:480vh}
   .fly-card{padding:24px 22px 22px}
   .fly-hud{left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom))}
 }
@@ -848,20 +848,20 @@ document.addEventListener('DOMContentLoaded', function(){
   (function(){
     var fly=document.getElementById('fly'),pin=fly.querySelector('.fly-pin'),cv=document.getElementById('fly-canvas'),cx=cv.getContext('2d');
     var cards=[].slice.call(pin.querySelectorAll('.fly-card')),hint=pin.querySelector('.fly-hint'),nEl=pin.querySelector('.fly-n'),tEl=pin.querySelector('.fly-t'),xEl=pin.querySelector('.fly-x'),hdr=document.querySelector('.header');
-    var W=1,H=1,dpr=Math.min(2,devicePixelRatio||1),F=600,Z1=0,Z2=0,p=0,vis=false;
+    var W=1,H=1,dpr=Math.min(2,devicePixelRatio||1),F=600,Z1=0,Z2=0,p=0,sp=0,lastT=0,vis=false;
     var stars=[];for(var i=0;i<240;i++)stars.push([(Math.random()-.5)*2400,(Math.random()-.5)*1600,Math.random()*9000]);
     function size(){W=pin.clientWidth;H=pin.clientHeight;cv.width=W*dpr;cv.height=H*dpr;F=Math.min(W,H)*.95;Z1=F*2.4;Z2=F*4.6}
     size();new ResizeObserver(size).observe(pin);
     function thX(z){return Math.sin(z*.0016)*Math.min(W*.32,300)}
     function thY(z){return Math.cos(z*.0011)*Math.min(H*.18,130)+40}
     function cam(p){ // camera z, with a hold at each statement
-      var k=[[0,0],[.22,Z1-F],[.42,Z1-F],[.6,Z2-F],[.86,Z2-F],[1,Z2-F*.75]];
-      for(var i=1;i<k.length;i++)if(p<=k[i][0]){var a=k[i-1],b=k[i],t=(p-a[0])/(b[0]-a[0]||1);t=t*t*(3-2*t);return a[1]+(b[1]-a[1])*t}
+      var k=[[0,0],[.24,Z1-F],[.42,Z1-F],[.64,Z2-F],[.86,Z2-F],[1,Z2-F*.8]];
+      for(var i=1;i<k.length;i++)if(p<=k[i][0]){var a=k[i-1],b=k[i],t=(p-a[0])/(b[0]-a[0]||1);t=t*t*t*(t*(t*6-15)+10);return a[1]+(b[1]-a[1])*t}
       return k[k.length-1][1];
     }
     function P(x,y,dz){var f=F/dz;return [W/2+x*f,H/2+y*f,f]}
     function draw(now){
-      var t=now/1000,cz=cam(p);cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+      var t=now/1000,dt=Math.min(.1,lastT?t-lastT:.016);lastT=t;sp+=(p-sp)*(1-Math.exp(-dt*3.2));if(Math.abs(p-sp)<.0002)sp=p;var cz=cam(sp),sway=Math.sin(t*.35)*Math.min(W,H)*.012;cx.save();cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.translate(sway,sway*.4);
       for(var i=0;i<stars.length;i++){var st=stars[i],dz=((st[2]-cz)%9000+9000)%9000+20;if(dz<40)continue;var q=P(st[0],st[1],dz);if(q[0]<0||q[0]>W||q[1]<0||q[1]>H)continue;
         var a=Math.min(1,(9000-dz)/3000)*.45;cx.fillStyle='rgba(25,195,125,'+a+')';cx.beginPath();cx.arc(q[0],q[1],Math.max(.5,1.6*q[2]),0,7);cx.fill()}
       // logo-shaped portals: a dome arch over its bar
@@ -885,6 +885,7 @@ document.addEventListener('DOMContentLoaded', function(){
       [Z1,Z2].forEach(function(zc){var dz=zc-cz;if(dz<30)return;var q=P(thX(zc),thY(zc),dz),r=Math.max(2,7*q[2]);
         cx.fillStyle='rgba(25,195,125,.25)';cx.beginPath();cx.arc(q[0],q[1],r*2.4+Math.sin(t*3)*r*.4,0,7);cx.fill();
         cx.fillStyle='#19C37D';cx.beginPath();cx.arc(q[0],q[1],r,0,7);cx.fill()});
+      cx.restore();
       cards.forEach(function(el,k){var zc=k?Z2:Z1,dz=zc-cz;
         if(dz<40){el.style.opacity=0;el.style.visibility='hidden';return}
         var f=F/dz,q=P(thX(zc)*.2,-thY(zc)*.25,dz);
