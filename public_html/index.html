@@ -106,42 +106,31 @@ h1{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em}
 .hero .lede{color:var(--body)}
 .hero .btn-light{border-color:rgba(14,42,30,.25);color:var(--ink)}
 .hero .btn-light:hover{border-color:var(--ink);background:rgba(14,42,30,.04)}
-/* Hero: "Bento". Headline on the left; on the right a grid of tiles: an animated dot-wave vision tile with the mark, a service-count tile and rotating expertise */
-.hero{height:auto;min-height:100svh}
-.hero-main{position:relative;z-index:3;width:100%;max-width:var(--max);margin:0 auto;padding:clamp(110px,14vh,140px) var(--pad-x) 48px;flex:1;display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center}
-.hero h1{margin:20px 0 22px;font-size:clamp(40px,5.2vw,80px)}
-.hero .lede{max-width:460px;font-size:18px}
+/*HERO-CSS*/
+/* Hero: "Particle mark". Deep forest, full window. Thousands of green points fly in from
+   two scattered halves and close the gap to form the ExoTalent mark; cursor/touch scatters them */
+.hero.is-dark{background:radial-gradient(70% 80% at 72% 48%,#153D2C 0%,#0B2318 55%,#071A11 100%);color:#fff}
+.hero{height:auto;min-height:100svh;position:relative}
+.pm-cv{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;touch-action:pan-y}
+.hero-main{position:relative;z-index:3;width:100%;max-width:var(--max);margin:0 auto;padding:clamp(110px,14vh,140px) var(--pad-x) 56px;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;pointer-events:none}
+.hero-main a,.hero-main button{pointer-events:auto}
+.hero.is-dark .label{color:var(--mute-dark)}.hero.is-dark .label b{color:var(--accent)}
+.hero h1{margin:20px 0 22px;font-size:clamp(40px,5.4vw,84px)}
+.hero.is-dark h1 .gray{color:#7F9C8C}
+.hero.is-dark .lede{color:#B9CCC0;max-width:470px;font-size:18px}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.bento{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1.25fr 1fr;gap:14px;height:min(620px,70vh)}
-.bt{border-radius:26px;padding:26px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.bt-k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--neutral)}
-.bt-1{grid-row:span 2;background:var(--forest);color:#fff}
-.bt-1 canvas{position:absolute;inset:0;width:100%;height:100%}
-.bt-1 .in{position:relative;z-index:1;display:flex;flex-direction:column;height:100%;justify-content:space-between}
-.bt-1 .bt-k{color:rgba(255,255,255,.6)}
-.bt-1 svg{width:64px}
-.bt-1 .bt-dome{transform-origin:20px 20px;animation:hrise 1.6s .8s var(--ease) both}
-@keyframes hrise{from{transform:translateY(14px);opacity:0}}
-.bt-1 h3{font-family:var(--display);font-weight:500;font-size:28px;letter-spacing:-.02em;line-height:1.1;max-width:240px}
-.bt-2{background:var(--accent-soft)}
-.bt-2 b{font-family:var(--display);font-weight:500;font-size:clamp(52px,5vw,72px);letter-spacing:-.04em;line-height:1}
-.bt-2 small{display:block;font-size:13px;color:var(--neutral);margin-top:6px}
-.bt-3{background:#fff;border:1px solid var(--line)}
-.bt-rot{height:32px;overflow:hidden;font-family:var(--display);font-weight:500;font-size:24px;letter-spacing:-.02em}
-.bt-rot div{animation:btrot 12.5s var(--ease) infinite}
-.bt-rot p{height:32px;line-height:32px}
-@keyframes btrot{0%,16%{transform:translateY(0)}20%,36%{transform:translateY(-32px)}40%,56%{transform:translateY(-64px)}60%,76%{transform:translateY(-96px)}80%,96%{transform:translateY(-128px)}100%{transform:translateY(-160px)}}
-.bt-ar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;align-self:flex-end;transition:background .3s,transform .4s var(--ease)}
-.bt-ar:hover{background:var(--accent);color:var(--ink);transform:rotate(-45deg)}
+.hero.is-dark .btn-dark{background:var(--accent);color:#071A11}
+.hero.is-dark .btn-dark:hover{background:#2FD891}
+.hero.is-dark .btn-light{border-color:rgba(255,255,255,.3);color:#fff}
+.hero.is-dark .btn-light:hover{border-color:#fff;background:rgba(255,255,255,.06)}
+.pm-cap{position:absolute;z-index:3;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.45);pointer-events:none;transition:opacity 1s}
+.pm-cap b{color:var(--accent);font-weight:400}
 .hero-scroll{display:none}
 @media (max-width:900px){
-  .hero-main{grid-template-columns:1fr;padding-top:110px;gap:36px}
-  .bento{height:auto;grid-template-columns:1fr 1fr;grid-template-rows:auto}
-  .bt{min-height:150px}
-  .bt.bt-1{grid-column:span 2;grid-row:auto;min-height:340px}
-  .bt-2,.bt-3{grid-column:span 2}
-  .bt-rot p{white-space:nowrap}
+  .hero-main{grid-template-columns:1fr;gap:0;padding-top:var(--pmtop,360px);align-items:end}
+  .pm-side{display:none}
 }
+/*/HERO-CSS*/
 /* Marquee band */
 .band{position:relative;z-index:2;background:var(--accent-soft);color:var(--ink);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0}
 .track{display:flex;width:max-content;animation:marquee 46s linear infinite}
@@ -505,24 +494,22 @@ main section>.container{z-index:2}
   <circle class="t-halo" r="10"/><circle class="t-tip" r="4.5"/>
 </svg>
 <section class="hero" id="top">
+<!--HERO-HTML-->
+  <canvas class="pm-cv" id="pm-cv" aria-hidden="true"></canvas>
+  <p class="pm-cap" id="pm-cap" aria-hidden="true"><b>●</b> Closing the digital divide</p>
   <div class="hero-main">
     <div>
       <p class="label"><b>EXO Talent Consultancy</b> — Addis Ababa</p>
       <h1 data-split><span class="gray">Empowering development</span> and ICT skills since 2015.</h1>
-      <p class="lede reveal" style="--d:300ms">Empowering digital futures. Building skills &amp; creating opportunities.</p>
+      <p class="lede reveal" style="--d:300ms">Empowering digital futures. Building skills &amp; creating opportunities across Ethiopia.</p>
       <div class="hero-ctas reveal" style="--d:420ms">
         <a href="#what-we-do" class="btn btn-dark magnetic">View services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a href="#get-in-touch" class="btn btn-light magnetic">Get in touch</a>
       </div>
     </div>
-    <div class="bento">
-      <div class="bt bt-1 reveal" style="--d:200ms"><canvas id="bento-dots" aria-hidden="true"></canvas><div class="in"><span class="bt-k">Our vision</span>
-        <svg viewBox="0 0 40 31" fill="#fff" aria-hidden="true"><path class="bt-dome" d="M0 20a20 20 0 0 1 40 0z"/><rect y="25" width="40" height="6"/></svg>
-        <h3>Closing Ethiopia’s digital divide</h3></div></div>
-      <div class="bt bt-2 reveal" style="--d:300ms"><span class="bt-k">Core service areas</span><div><b>7</b><small>across 4 sectors of expertise</small></div></div>
-      <div class="bt bt-3 reveal" style="--d:400ms"><span class="bt-k">Expertise</span><div class="bt-rot"><div><p>Digital learning</p><p>Agriculture</p><p>Job creation</p><p>Access to finance</p><p>Enterprise</p><p>Digital learning</p></div></div><a href="#what-we-do" class="bt-ar" aria-label="See our services"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    </div>
+    <div class="pm-side" aria-hidden="true"></div>
   </div>
+<!--/HERO-HTML-->
   <div class="hero-scroll" aria-hidden="true"><i></i>Scroll</div>
   <div class="band" aria-label="Areas of expertise"><div class="track"></div></div>
 </section>
@@ -728,7 +715,7 @@ document.addEventListener('DOMContentLoaded', function(){
     {t:"Enterprise Development Services",d:"Support for entrepreneurs from idea validation to market entry and growth.",i:I('<path d="M4 17l5-5 4 4 7-7"/><path d="M15 9h5v5"/>')},
     {t:"ICT Skills Training",d:"Advanced ICT skills and future-ready technical capability for the digital economy.",i:I('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>')}
   ];
-  function exoDarkHdr(){var h=document.querySelector('.header');if(!h)return;var on=false;['fly','sv'].forEach(function(id){var e=document.getElementById(id);if(!e)return;var r=e.getBoundingClientRect();if(r.top<38&&r.bottom>76)on=true});h.classList.toggle('dark',on)}
+  function exoDarkHdr(){var h=document.querySelector('.header');if(!h)return;var on=false;['top','fly','sv'].forEach(function(id){var e=document.getElementById(id);if(!e||(id==='top'&&!e.classList.contains('is-dark')))return;var r=e.getBoundingClientRect();if(r.top<38&&r.bottom>76)on=true});h.classList.toggle('dark',on)}window.exoDarkHdr=exoDarkHdr;
   /* Services dome dial */
   (function(){
     var sv=document.getElementById('sv'),pin=sv.querySelector('.sv-pin'),core=document.getElementById('sv-core'),svg=pin.querySelector('.sv-svg'),
@@ -1086,21 +1073,65 @@ document.addEventListener('DOMContentLoaded', function(){
 });
 </script>
 
-<!-- Hero: Bento dot-wave tile -->
+<!--HERO-JS-->
+<!-- Hero: Particle mark -->
 <script>
 (function(){
-  /* Hero bento: a field of dots ripples through the vision tile */
-  var RM=document.documentElement.classList.contains('rm'),hero=document.querySelector('.hero');
-  var c=document.getElementById('bento-dots'),x=c.getContext('2d'),W=1,H=1,d=Math.min(2,devicePixelRatio||1);
-  function L(){W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d}L();new ResizeObserver(L).observe(c);
-  function draw(t){x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,W,H);var sp=16;
-    for(var gy=sp/2;gy<H;gy+=sp)for(var gx=sp/2;gx<W;gx+=sp){var v=Math.sin(gx*.02+t*1.2)+Math.sin(gy*.025-t*.9)+Math.sin((gx+gy)*.012+t*.6);v=(v+3)/6;
-      x.fillStyle='rgba(25,195,125,'+(.08+v*v*.75)+')';x.beginPath();x.arc(gx,gy,.8+v*2.2,0,7);x.fill()}}
-  var visible=true;new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(hero);
-  function loop(now){if(visible&&!document.hidden)draw(now/1000);requestAnimationFrame(loop)}
-  if(RM)draw(2);else requestAnimationFrame(loop);
+  var RM=document.documentElement.classList.contains('rm'),hero=document.querySelector('.hero');hero.classList.add('is-dark');
+  var c=document.getElementById('pm-cv'),x=c.getContext('2d'),cap=document.getElementById('pm-cap'),main=hero.querySelector('.hero-main');
+  var W=1,H=1,dpr=Math.min(2,devicePixelRatio||1),P=[],amb=[],mouse={x:-1e4,y:-1e4},t0=1e12,started=false,M={};
+  function build(){
+    W=hero.clientWidth;H=hero.clientHeight;c.width=W*dpr;c.height=H*dpr;
+    var narrow=W<900,bandH=(hero.querySelector('.band')||{offsetHeight:0}).offsetHeight;
+    var mw,cx,cy;
+    if(narrow){mw=Math.min(W*.62,280);cx=W/2;cy=96+mw*31/40/2+10;main.style.setProperty('--pmtop',(cy+mw*31/80+40)+'px')}
+    else{var col=Math.min(W,1240)/2;mw=Math.min(col*.78,(H-bandH)*.62*40/31,520);cx=W/2+Math.min(W,1240)/4;cy=(H-bandH)/2+20}
+    var S=mw/40,ox=cx-20*S,oy=cy-15.5*S,sp=narrow?5:Math.max(5.5,S*.72);
+    M={cx:cx,cy:cy,S:S,ox:ox,oy:oy};
+    var old=P;P=[];
+    for(var gy=0;gy<=31;gy+=sp/S)for(var gx=0;gx<=40;gx+=sp/S){
+      var inDome=gy<=20&&Math.hypot(gx-20,gy-20)<=20,inBar=gy>=25&&gy<=31;
+      if(!inDome&&!inBar)continue;
+      var hx=ox+gx*S+(Math.random()-.5)*sp*.3,hy=oy+gy*S+(Math.random()-.5)*sp*.3,part=inDome?0:1;
+      var a=Math.random()*6.28,r=(.35+Math.random()*.65)*Math.max(W,H)*.5;
+      var sx=part?cx+W*.35+Math.cos(a)*r*.4:cx-W*.55+Math.cos(a)*r*.4,sy=part?H*.95+Math.sin(a)*r*.3:H*.1+Math.sin(a)*r*.3;
+      P.push({hx:hx,hy:hy,x:sx,y:sy,vx:0,vy:0,d:Math.random()*1.2,part:part,ph:Math.random()*6.28,s:Math.random()<.06});
+    }
+    if(old.length&&started){P.forEach(function(p,i){var o=old[i%old.length];p.x=o.x;p.y=o.y})}
+    amb=[];var n=Math.round(W*H/9000);for(var i=0;i<n;i++)amb.push([Math.random()*W,Math.random()*H,Math.random()*6.28,.4+Math.random()*1.2]);
+    cap.style.left=(cx-mw/2)+'px';cap.style.top=(cy+mw*31/80+22)+'px';cap.style.display=narrow?'none':'';
+    if(RM){P.forEach(function(p){p.x=p.hx;p.y=p.hy});draw(3)}
+  }
+  function draw(t){
+    x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,H);
+    for(var i=0;i<amb.length;i++){var a=amb[i];x.fillStyle='rgba(255,255,255,'+(.04+.05*Math.sin(t*a[3]+a[2]))+')';x.fillRect(a[0],a[1],1.2,1.2)}
+    var el=t-t0;
+    for(var j=0;j<P.length;j++){var p=P[j];
+      if(!RM){
+        var k=el>p.d?.045:0,dx=p.hx-p.x,dy=p.hy-p.y;
+        var mx=p.x-mouse.x,my=p.y-mouse.y,md=mx*mx+my*my;
+        if(md<9000){var f=(1-md/9000)*2.2/Math.sqrt(md+1);p.vx+=mx*f;p.vy+=my*f}
+        p.vx=(p.vx+dx*k)*.86;p.vy=(p.vy+dy*k)*.86;p.x+=p.vx;p.y+=p.vy;
+      }
+      var wave=.5+.5*Math.sin((p.hx-M.ox)*.018-t*2.2+(p.hy*.004)),al=.35+.6*wave;
+      if(p.s){x.fillStyle='rgba(235,255,245,'+(.6+.4*Math.sin(t*3+p.ph))+')';x.fillRect(p.x-1.2,p.y-1.2,2.4,2.4)}
+      else{x.fillStyle=p.part?'rgba(25,195,125,'+(al*.9)+')':'rgba(25,195,125,'+al+')';x.fillRect(p.x-1,p.y-1,2,2)}
+    }
+  }
+  function mv(e){var r=c.getBoundingClientRect(),q=e.touches?e.touches[0]:e;mouse.x=q.clientX-r.left;mouse.y=q.clientY-r.top}
+  hero.addEventListener('pointermove',mv);hero.addEventListener('pointerleave',function(){mouse.x=mouse.y=-1e4});
+  hero.addEventListener('touchmove',mv,{passive:true});hero.addEventListener('touchend',function(){mouse.x=mouse.y=-1e4});
+  build();new ResizeObserver(function(){var w=hero.clientWidth;if(Math.abs(w-W)>2||Math.abs(hero.clientHeight-H)>60)build()}).observe(hero);
+  var vis=true;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(hero);
+  function go(){started=true;t0=performance.now()/1000+.2}
+  if(window.__exoReady)go();else addEventListener('exo:ready',go);setTimeout(function(){if(!started)go()},4000);
+  function loop(now){if(vis&&!document.hidden&&!RM)draw(now/1000);requestAnimationFrame(loop)}
+  if(!RM)requestAnimationFrame(loop);
+  window.exoDarkHdr&&exoDarkHdr();
 })();
 </script>
+
+<!--/HERO-JS-->
 
 
 
